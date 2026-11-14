@@ -67,8 +67,8 @@ const config: Config = {
         card: { DEFAULT: rgb('--card'), foreground: rgb('--card-foreground') },
       },
       fontFamily: {
-        sans: ['var(--font-sans)', 'var(--font-deva)', 'system-ui', 'sans-serif'],
-        display: ['var(--font-display)', 'var(--font-deva)', 'Georgia', 'serif'],
+        sans: ['"Rupee Sign"', 'var(--font-sans)', 'var(--font-deva)', 'system-ui', 'sans-serif'],
+        display: ['"Rupee Sign"', 'var(--font-display)', 'var(--font-deva)', 'Georgia', 'serif'],
         deva: ['var(--font-deva)', 'system-ui', 'sans-serif'],
         mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },

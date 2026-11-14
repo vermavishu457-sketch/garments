@@ -14,7 +14,8 @@
       "numberOfRuns": 3,
       "settings": {
         "chromeFlags": "--no-sandbox --disable-dev-shm-usage",
-        "onlyCategories": ["performance", "accessibility", "seo", "best-practices"]
+        "onlyCategories": ["performance", "accessibility", "seo", "best-practices"],
+        "throttlingMethod": "devtools"
       }
     },
     "assert": {

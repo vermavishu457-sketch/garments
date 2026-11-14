@@ -15,11 +15,14 @@ export async function ProductCard({
   sizes = '(min-width: 1280px) 22vw, (min-width: 768px) 30vw, 46vw',
   priority = false,
   className,
+  headingLevel: Heading = 'h3',
 }: {
   product: ProductCardView;
   sizes?: string;
   priority?: boolean;
   className?: string;
+  /** 'h2' when the cards sit directly under the page's h1 (catalog grid) */
+  headingLevel?: 'h2' | 'h3';
 }) {
   const t = await getTranslations('catalog');
   const discount =
@@ -59,11 +62,11 @@ export async function ProductCard({
         <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
           {product.categoryName}
         </p>
-        <h3 className="font-sans text-[0.9375rem] font-semibold leading-snug tracking-normal">
+        <Heading className="font-sans text-[0.9375rem] font-semibold leading-snug tracking-normal">
           <Link href={product.href} className="hover:text-brand-strong">
             {product.name}
           </Link>
-        </h3>
+        </Heading>
         <p className="text-xs text-muted-foreground">
           {[product.fabric?.split(',')[0], product.gsm ? `${product.gsm} GSM` : null]
             .filter(Boolean)

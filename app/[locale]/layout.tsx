@@ -18,7 +18,9 @@ const display = Fraunces({
   display: 'swap',
   axes: ['opsz'],
 });
-const sans = Inter({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
+/* Body font is NOT preloaded: on a slow connection it would compete with the LCP image. Text
+   paints immediately in the metric-matched fallback and swaps without layout shift. */
+const sans = Inter({ subsets: ['latin'], variable: '--font-sans', display: 'swap', preload: false });
 /* Devanagari is NOT preloaded: only Hindi pages contain glyphs that trigger its download. */
 const devanagari = Noto_Sans_Devanagari({
   subsets: ['devanagari'],

@@ -32,12 +32,8 @@ const SHAPES = {
     'M120 92 L166 70 L200 104 L234 70 L280 92 L332 144 L296 180 L276 162 L276 334 L124 334 L124 162 L104 180 L68 144 Z M200 104 L200 334 M166 70 L184 118 L200 104 L216 118 L234 70',
 };
 
-const weave = (id, stroke, opacity) => `
-  <pattern id="${id}" width="8" height="8" patternUnits="userSpaceOnUse">
-    <path d="M0 0H8M0 4H8" stroke="${stroke}" stroke-opacity="${opacity}" stroke-width="1"/>
-    <path d="M0 0V8M4 0V8" stroke="${stroke}" stroke-opacity="${opacity}" stroke-width="1"/>
-  </pattern>`;
-
+// Placeholders are deliberately cheap to rasterise (flat gradient + a few shapes): dozens of
+// them appear on one page, and a fine repeating pattern made phones spend ~1 s painting them.
 function frame({ w, h, dark, body, label, note = 'Replace with your photo' }) {
   const bg = dark ? INK : PAPER2;
   const bg2 = dark ? INK2 : PAPER;
@@ -48,10 +44,9 @@ function frame({ w, h, dark, body, label, note = 'Replace with your photo' }) {
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="${bg2}"/><stop offset="1" stop-color="${bg}"/>
-    </linearGradient>${weave('w', fg, dark ? 0.05 : 0.06)}
+    </linearGradient>
   </defs>
   <rect width="${w}" height="${h}" fill="url(#g)"/>
-  <rect width="${w}" height="${h}" fill="url(#w)"/>
   ${body}
   <g font-family="ui-monospace, Menlo, monospace" font-size="${fs}" fill="${fg}" letter-spacing="${fs * 0.12}">
     <rect x="${pad}" y="${h - pad - fs * 3.4}" width="${fs * 0.6}" height="${fs * 0.6}" fill="${BRAND}"/>

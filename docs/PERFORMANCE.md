@@ -217,6 +217,42 @@ Human part (15 minutes, same day):
 **Templates. Do not fill these with estimates.** Record real runs only, with the date, the commit and how the
 number was obtained (Lighthouse CI median of 3 runs, or Speed Insights p75 over 7 days).
 
+### 8.0 Recorded during the build (demo mode, local machine)
+
+Real Lighthouse 12 runs on 2026-11-14 against `next start` on localhost in **demo mode** (no database,
+SVG placeholder images, no third-party scripts). One run per page, not a median. Treat them as a
+baseline for the code, not as production numbers: real photos, Supabase latency, analytics and the
+hosting region all change the result, so re-measure on the deployed site.
+
+Mobile, **applied** throttling (`--throttling-method=devtools`: slow 4G 1.6 Mbps, 150 ms RTT, 4× CPU):
+
+| Page                 | Perf | SEO | A11y | LCP (ms) | CLS   | TBT (ms) |
+| -------------------- | ---- | --- | ---- | -------- | ----- | -------- |
+| `/`                  | 99   | 100 | 100  | 1796     | 0.008 | 64       |
+| product page         | 99   | 100 | 100  | 1674     | 0.000 | 46       |
+| `/bulk-order`        | 99   | 100 | 100  | 1707     | 0.000 | 57       |
+| `/products/t-shirts` | 99   | 100 | 100  | 1659     | 0.000 | 55       |
+| `/how-to-order`      | 98   | 100 | 100  | 1809     | 0.001 | 46       |
+
+Mobile, Lighthouse's default **simulated** throttling on the same build: performance 90–92, LCP
+3248–3561 ms, CLS ≤ 0.008, TBT ≤ 70 ms. On localhost every request finishes within ~100 ms, so the
+simulator cannot tell which resources the LCP really waited for and over-estimates it; that is why
+`lighthouserc.json` uses applied (`devtools`) throttling. Expect CI numbers to vary with runner speed.
+
+Desktop preset: performance 100, SEO 100, accessibility 100 on all five pages (LCP 673–797 ms, CLS 0, TBT 0).
+
+What was fixed to get here (first mobile run of the integrated build scored 76–91, LCP 3.4–4.8 s simulated):
+
+- Page blocks were streamed as hidden segments revealed by JavaScript → now rendered inline.
+- Initial JS per public page cut from 233 kB to ≤ 190 kB gzip (home 176 kB): native `<dialog>` mobile
+  menu instead of a dialog library, toasts and the quote / enquiry forms loaded lazily, no schema
+  library in browser-side helpers.
+- Body font no longer preloaded; the rupee sign comes from a system font (saved an 85 kB font subset).
+- Placeholder artwork simplified (a fine repeating SVG pattern cost phones ~1 s of paint time).
+- Link prefetching disabled on the public site (it also caused an intermittent runaway request loop).
+- Missing favicon added. (`content-visibility: auto` on below-the-fold sections was tried and removed:
+  it made `#quote` anchor links land in the wrong place on phones.)
+
 ### 8.1 Before / after for an optimisation
 
 Use one copy per change (for example "replaced placeholder hero with real photo", "added Sentry SDK").

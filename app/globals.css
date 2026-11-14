@@ -249,27 +249,27 @@
    1. Content is visible by default. Nothing here hides text when JS is off.
    2. Desktop (≥1024px, fine pointer, no reduced-motion): the GSAP engine is
       loaded after idle and enhances [data-motion] elements.
-   3. Mobile / touch: ZERO animation JS. Optional CSS-only scroll-driven fade
-      (progressive enhancement via @supports) on [data-motion] elements that
-      are not the first block.
+   3. Mobile / touch: ZERO animation JS. Optional CSS-only scroll-driven rise
+      (transform only, progressive enhancement via @supports) on [data-motion]
+      elements that are not the first block.
    4. Only `transform` and `opacity` are ever animated.
    ============================================================================= */
 
-/* Mobile / touch: pure-CSS entry fade using scroll-driven animations. */
+/* Mobile / touch: pure-CSS entry motion using scroll-driven animations.
+   TRANSFORM ONLY (no opacity): a section resting half-way into the viewport must stay fully
+   readable — a partially faded paragraph would fail WCAG contrast while the page is still. */
 @media (prefers-reduced-motion: no-preference) and ((max-width: 1023.98px) or (pointer: coarse)) {
   @supports (animation-timeline: view()) {
     [data-motion]:not([data-motion='none']):not([data-motion-lcp]) {
-      animation: m-fade-up linear both;
+      animation: m-rise linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 35%;
+      animation-range: entry 0% entry 30%;
     }
-    @keyframes m-fade-up {
+    @keyframes m-rise {
       from {
-        opacity: 0.001;
-        transform: translate3d(0, 14px, 0);
+        transform: translate3d(0, 18px, 0);
       }
       to {
-        opacity: 1;
         transform: none;
       }
     }
@@ -472,4 +472,14 @@ html:has(.mobile-drawer[open]) {
   .mobile-drawer {
     transition: none;
   }
+}
+
+/* The rupee sign lives in the web font's large "latin-ext" subset. Taking that one glyph from
+   a system font avoids an 85 kB font download on every page that shows a price. */
+@font-face {
+  font-family: 'Rupee Sign';
+  src:
+    local('Roboto'), local('Noto Sans'), local('Helvetica Neue'), local('Arial'), local('Segoe UI'),
+    local('Nirmala UI'), local('Kohinoor Devanagari');
+  unicode-range: U+20B9;
 }

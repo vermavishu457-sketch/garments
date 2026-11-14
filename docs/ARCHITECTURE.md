@@ -128,6 +128,18 @@ destructive | whatsapp`), `Field` + `fieldAria`, `Badge`, `Card`, `Table`, `Dial
 4. The first block / LCP element is never animated or delayed; LCP image uses `priority`.
 5. Only `transform` and `opacity` animate. No layout shift.
 
+## Performance guard-rails (learned during the build)
+
+- `PageBlocks` awaits each block inline — **no `<Suspense>` around blocks**. A suspended block is streamed as
+  a hidden segment that needs JavaScript to appear, which breaks no-JS visitors and non-rendering crawlers.
+- `Link` from `lib/i18n/navigation` has `prefetch` **off** by default (data cost on phones, and an intermittent
+  runaway prefetch loop seen with Next 16.4 on the default-locale home page while the desktop engine ran).
+- Heavy client components (RFQ wizard, enquiry form) are loaded through small `*Lazy.tsx` client wrappers so
+  they are not in every CMS page's initial JS. `toast` (components/ui/toaster) imports sonner on first use.
+- Client components must not import modules that pull in Zod just for a constant: use
+  `lib/validation/patterns.ts`, `lib/cart/customization-defaults.ts`; `lib/env.ts` is dependency-free.
+- `npm run perf:budget` (190 kB gzip initial JS per public page) and `npm run perf:mobile-bundle` run in CI.
+
 ## Page builder
 
 - A page = `page_versions.blocks` JSON: `{ id, type, props, animation, animationSpeed, animationDelay, visibility, style }[]`.

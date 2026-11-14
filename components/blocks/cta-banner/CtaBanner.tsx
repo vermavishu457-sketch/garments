@@ -24,7 +24,7 @@ export async function CtaBanner({ block, props, ctx }: BlockProps<CtaBannerProps
           <p
             className={cn(
               'mt-5 max-w-xl text-lg leading-relaxed',
-              onBrand ? 'text-ink/80' : 'text-muted-foreground',
+              onBrand ? 'text-ink' : 'text-muted-foreground',
               center && 'mx-auto',
             )}
           >

@@ -14,11 +14,7 @@ export function Logo({
   tagline?: string;
 }) {
   return (
-    <Link
-      href="/"
-      className={cn('group inline-flex items-center gap-2.5', className)}
-      aria-label={`${brand.name} – home`}
-    >
+    <Link href="/" className={cn('group inline-flex items-center gap-2.5', className)}>
       {brand.logo_url ? (
         <Image
           src={brand.logo_url}

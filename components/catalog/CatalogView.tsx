@@ -413,7 +413,7 @@ export async function CatalogView({
               {list.items.map((product, i) => (
                 <li key={product.id}>
                   {/* first row = LCP candidates on phones (2 columns) */}
-                  <ProductCard product={product} priority={i < 2} />
+                  <ProductCard product={product} priority={i < 2} headingLevel="h2" />
                 </li>
               ))}
             </ul>
