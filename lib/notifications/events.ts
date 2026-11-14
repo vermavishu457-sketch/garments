@@ -19,6 +19,8 @@ export type NotificationEvent =
   | { type: 'return.requested'; returnId: string }
   | { type: 'return.status'; returnId: string }
   | { type: 'review.request'; orderId: string }
+  // one-time code (COD confirmation). The code is sent to the customer and NEVER logged in clear text.
+  | { type: 'order.otp'; orderId: string; code: string; purpose: 'cod_confirm' }
   // quotes & samples
   | { type: 'quote.received'; quoteId: string }
   | { type: 'quote.sent'; quoteId: string }
