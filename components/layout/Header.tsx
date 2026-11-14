@@ -21,13 +21,16 @@ import { defaultHeaderNav } from './nav-defaults';
  * HTML for crawlers. Mobile: a simple drawer (small client island).
  */
 export async function Header({ locale, settings }: { locale: Locale; settings: SiteSettings }) {
-  const [t, tc, categories, customNav] = await Promise.all([
+  const [t, tc, categories, customNav, customMobile] = await Promise.all([
     getTranslations('nav'),
     getTranslations('common'),
     getCategories(locale),
     getNavigation('header', locale),
+    getNavigation('mobile', locale),
   ]);
   const nav = customNav ?? defaultHeaderNav(t);
+  // The drawer uses its own menu when the admin has customised one, else the header menu.
+  const mobileNav = customMobile ?? nav;
   const { brand, contact } = settings;
 
   const megaPanel =
@@ -42,7 +45,7 @@ export async function Header({ locale, settings }: { locale: Locale; settings: S
           <MobileMenu label={tc('menu')} title={brand.name} closeLabel={tc('close')}>
             <nav aria-label={tc('menu')} className="px-2 py-3">
               <ul>
-                {nav.map((item) => (
+                {mobileNav.map((item) => (
                   <li key={item.id} className="border-b border-border/60 last:border-0">
                     <SmartLink
                       href={item.href}
@@ -50,7 +53,7 @@ export async function Header({ locale, settings }: { locale: Locale; settings: S
                     >
                       {item.label}
                     </SmartLink>
-                    {item.id === 'products' ? (
+                    {item.href === '/products' ? (
                       <ul className="grid grid-cols-2 gap-x-2 px-3 pb-3">
                         {categories.map((category) => (
                           <li key={category.id}>
@@ -122,7 +125,7 @@ export async function Header({ locale, settings }: { locale: Locale; settings: S
         <nav aria-label={tc('menu')} className="hidden lg:block">
           <ul className="flex items-center">
             {nav.map((item) => {
-              const isProducts = item.id === 'products';
+              const isProducts = item.href === '/products';
               const hasPanel = isProducts || item.children.length > 0;
               return (
                 <li key={item.id} className="group/item">

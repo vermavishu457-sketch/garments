@@ -1,1 +1,6 @@
-{}
+{
+  "consent": {
+    "pixelNote": "इसमें Meta Pixel भी शामिल है, जो हमारे Facebook और Instagram विज्ञापनों से आने वाली विज़िट को मापता है।",
+    "settings": "कुकी सेटिंग्स"
+  }
+}

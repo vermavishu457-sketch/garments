@@ -1,0 +1,79 @@
+# Supabase CLI configuration for LOCAL development (`npx supabase start`).
+# The hosted project is configured in the Supabase dashboard; nothing here is a secret.
+# Reference: https://supabase.com/docs/guides/local-development/cli/config
+
+project_id = "garments-manufacturing-website"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+shadow_port = 54320
+major_version = 17
+
+[db.seed]
+# `npx supabase db reset` applies supabase/migrations/*.sql, then this file (labelled demo rows).
+enabled = true
+sql_paths = ["./seed.sql"]
+
+[studio]
+enabled = true
+port = 54323
+
+# Local mail catcher: confirmation / reset e-mails sent by local Auth appear at http://localhost:54324
+[inbucket]
+enabled = true
+port = 54324
+
+[storage]
+enabled = true
+# Per-bucket limits and allowed MIME types are set by migration 0009 (media, quote-files,
+# payment-proofs, documents, returns). This is only the global ceiling.
+file_size_limit = "50MiB"
+
+[auth]
+enabled = true
+site_url = "http://localhost:3000"
+# OAuth / magic-link return (app/auth/callback) and e-mail confirmation / recovery (app/auth/confirm).
+# Add your production and preview domains in the hosted project: Authentication → URL Configuration.
+additional_redirect_urls = [
+  "http://localhost:3000/auth/callback",
+  "http://localhost:3000/auth/confirm",
+  "http://127.0.0.1:3000/auth/callback",
+  "http://127.0.0.1:3000/auth/confirm",
+  "http://localhost:3100/auth/callback",
+  "http://localhost:3100/auth/confirm",
+]
+jwt_expiry = 3600
+enable_refresh_token_rotation = true
+enable_signup = true
+enable_anonymous_sign_ins = false
+minimum_password_length = 8
+
+[auth.email]
+enable_signup = true
+enable_confirmations = true
+double_confirm_changes = true
+secure_password_change = true
+
+[auth.sms]
+# Phone OTP. Locally no SMS is sent: use the fixed test number below.
+# In production configure a provider (MSG91 / Twilio …) in the dashboard: Authentication → Providers → Phone.
+enable_signup = true
+enable_confirmations = true
+
+[auth.sms.test_otp]
+# phone (without +) = OTP accepted for it in local development only
+919999999999 = "123456"
+
+[auth.external.google]
+# Set both variables (e.g. in supabase/.env) and flip `enabled` to test Google sign-in locally.
+# Authorised redirect URI in Google Cloud Console: http://127.0.0.1:54321/auth/v1/callback
+enabled = false
+client_id = "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID)"
+secret = "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET)"

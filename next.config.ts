@@ -33,7 +33,7 @@ const csp = [
   `img-src 'self' data: blob: ${supabaseOrigin} https://www.google-analytics.com https://www.facebook.com https://i.ytimg.com`,
   `media-src 'self' blob: ${supabaseOrigin}`,
   `font-src 'self' data:`,
-  `connect-src 'self' ${supabaseOrigin} ${supabaseWs} https://api.razorpay.com https://lumberjack.razorpay.com https://www.google-analytics.com https://region1.google-analytics.com https://www.facebook.com https://vitals.vercel-insights.com`,
+  `connect-src 'self' ${supabaseOrigin} ${supabaseWs} https://api.razorpay.com https://lumberjack.razorpay.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.facebook.com https://vitals.vercel-insights.com`,
   `frame-src 'self' https://api.razorpay.com https://checkout.razorpay.com https://www.youtube-nocookie.com https://www.youtube.com https://www.google.com https://challenges.cloudflare.com`,
   `frame-ancestors 'self'`,
   `form-action 'self'`,

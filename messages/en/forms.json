@@ -1,1 +1,93 @@
-{}
+{
+  "fields": {
+    "name": "Your name",
+    "phone": "Mobile number",
+    "phoneHint": "10-digit Indian mobile number. We call or WhatsApp on this number.",
+    "email": "E-mail",
+    "message": "Message",
+    "messagePlaceholder": "Products, quantities, sizes, delivery city…",
+    "businessName": "Business / shop name",
+    "city": "City",
+    "gstNumber": "GST number (GSTIN)",
+    "gstHint": "15 characters. Leave blank if you do not have one.",
+    "optional": "optional"
+  },
+  "enquiry": {
+    "submit": "Send message",
+    "submitCatalog": "Get the catalog",
+    "submitDealership": "Send dealership request",
+    "consent": "Send me order updates and offers on WhatsApp and e-mail. I can stop these at any time.",
+    "privacy": "We use these details to reply to your enquiry. Read our <link>Privacy Policy</link>.",
+    "sent": "Enquiry sent",
+    "successTitle": "Thank you. We have received your message.",
+    "successText": "Our team will call or WhatsApp you during working hours.",
+    "successCatalogReady": "Your catalog is ready to download.",
+    "successCatalogPending": "We will send the catalog to your WhatsApp number or e-mail.",
+    "download": "Download catalog",
+    "another": "Send another message"
+  },
+  "errors": {
+    "check": "Please check the highlighted fields.",
+    "name": "Enter your name",
+    "phone": "Enter a valid 10-digit Indian mobile number",
+    "email": "Enter a valid e-mail address",
+    "message": "Tell us what you need",
+    "businessName": "Enter your business or shop name",
+    "city": "Enter your city",
+    "gstNumber": "Enter a valid 15-character GSTIN",
+    "rateLimited": "Too many requests. Please try again after a few minutes.",
+    "bot": "We could not verify this request. Please wait a few seconds and try again, or contact us on WhatsApp.",
+    "generic": "Something went wrong. Please try again."
+  },
+  "contact": {
+    "title": "Reach us directly",
+    "phone": "Phone",
+    "whatsapp": "WhatsApp",
+    "email": "E-mail",
+    "address": "Factory address",
+    "hours": "Working hours",
+    "directions": "Open in Google Maps"
+  },
+  "blocks": {
+    "gallery": {
+      "view": "View",
+      "open": "View larger image: {caption}",
+      "openUntitled": "View larger image {number}",
+      "close": "Close"
+    },
+    "video": {
+      "play": "Play video",
+      "playNamed": "Play video: {title}",
+      "transcript": "Read the video transcript",
+      "captionsEn": "English",
+      "captionsHi": "हिन्दी"
+    },
+    "map": {
+      "load": "Show map",
+      "note": "The map is loaded from Google Maps.",
+      "frameTitle": "Map showing the location of {brand}"
+    },
+    "certifications": {
+      "number": "Certificate no. {number}"
+    }
+  },
+  "blog": {
+    "title": "Blog",
+    "eyebrow": "Guides and updates",
+    "intro": "Notes on fabrics, bulk ordering, private label and uniforms from the {brand} team.",
+    "seoDescription": "Articles from {brand}, a garment manufacturer in {city}: fabrics and GSM, bulk orders, private label, uniforms and garment care.",
+    "emptyTitle": "No articles yet",
+    "emptyText": "We are preparing our first guides. Meanwhile, browse the catalog or ask us anything about a bulk order.",
+    "browseCatalog": "Browse catalog",
+    "contactUs": "Contact us",
+    "read": "Read article",
+    "by": "By {name}",
+    "published": "Published {date}",
+    "updated": "Last updated {date}",
+    "back": "All articles",
+    "more": "More articles",
+    "ctaTitle": "Planning a bulk order?",
+    "ctaText": "Share your quantities and customization. We reply with a written quotation.",
+    "ctaButton": "Get a bulk quote"
+  }
+}

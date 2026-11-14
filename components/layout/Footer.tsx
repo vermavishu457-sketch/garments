@@ -1,5 +1,6 @@
 import { Mail, MapPin, Phone } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
+import { CookieSettingsButton } from '@/components/analytics/CookieSettingsButton';
 import {
   FacebookIcon,
   InstagramIcon,
@@ -19,9 +20,10 @@ import { defaultFooterNav } from './nav-defaults';
 
 /** Footer with consistent NAP (name, address, phone), GSTIN, hours and every key link. */
 export async function Footer({ locale, settings }: { locale: Locale; settings: SiteSettings }) {
-  const [t, tc, categories, customFooter, customLegal] = await Promise.all([
+  const [t, tc, th, categories, customFooter, customLegal] = await Promise.all([
     getTranslations('nav'),
     getTranslations('common'),
+    getTranslations('howto'),
     getCategories(locale),
     getNavigation('footer', locale),
     getNavigation('legal', locale),
@@ -171,6 +173,7 @@ export async function Footer({ locale, settings }: { locale: Locale; settings: S
                 {item.label}
               </SmartLink>
             ))}
+            <CookieSettingsButton label={th('consent.settings')} className="hover:text-paper" />
             <LanguageSwitcher tone="dark" />
           </div>
         </div>

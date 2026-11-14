@@ -424,3 +424,43 @@ html.lenis body {
 .section-brand .eyebrow {
   color: rgb(var(--ink-900));
 }
+
+/* ---- Mobile navigation drawer (native <dialog>, CSS-only slide) -------------- */
+.mobile-drawer {
+  position: fixed;
+  inset: 0 auto 0 0;
+  margin: 0;
+  width: min(88vw, 24rem);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  border: 0;
+  padding: 0;
+  background: rgb(var(--card));
+  color: rgb(var(--foreground));
+  box-shadow: 0 24px 48px -20px rgb(20 22 26 / 0.4);
+  transform: translate3d(-100%, 0, 0);
+  transition:
+    transform 0.28s cubic-bezier(0.25, 1, 0.5, 1),
+    overlay 0.28s allow-discrete,
+    display 0.28s allow-discrete;
+}
+.mobile-drawer[open] {
+  transform: none;
+}
+@starting-style {
+  .mobile-drawer[open] {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+.mobile-drawer::backdrop {
+  background: rgb(var(--ink-950) / 0.6);
+}
+html:has(.mobile-drawer[open]) {
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mobile-drawer {
+    transition: none;
+  }
+}

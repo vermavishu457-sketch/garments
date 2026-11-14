@@ -1,1 +1,334 @@
-{}
+{
+  "meta": {
+    "title": "Checkout",
+    "eyebrow": "Secure checkout",
+    "eyebrowBulk": "Bulk order checkout",
+    "secure": "Payments are processed by Razorpay. Your card, UPI and bank details never reach our servers.",
+    "secureNoGateway": "Your details are used only to process and deliver this order."
+  },
+  "demo": {
+    "title": "Checkout is switched off in demo mode"
+  },
+  "empty": {
+    "title": "Your cart is empty",
+    "text": "Add products to your cart and come back here to place the order."
+  },
+  "steps": {
+    "address": "Contact and delivery address",
+    "shipping": "Delivery",
+    "payment": "Payment method",
+    "review": "Review and place order"
+  },
+  "contact": {
+    "signIn": "Have an account? Sign in"
+  },
+  "address": {
+    "saved": "Saved addresses",
+    "new": "Deliver to a new address"
+  },
+  "fields": {
+    "name": "Full name",
+    "phone": "Mobile number",
+    "phoneHint": "10-digit number. The courier calls this number.",
+    "email": "Email",
+    "emailHint": "Optional, but we send the invoice and order updates here.",
+    "pincode": "PIN code",
+    "pincodeHint": "We fill in your city and state.",
+    "pincodeChecking": "Checking delivery to this PIN code…",
+    "pincodeOk": "We deliver to this PIN code.",
+    "state": "State",
+    "statePlaceholder": "Select state",
+    "line1": "House / flat no., building, street",
+    "line2": "Area / landmark (optional)",
+    "city": "City / district",
+    "notes": "Order notes (optional)"
+  },
+  "business": {
+    "toggle": "Buying for a business? Add GSTIN for input tax credit",
+    "name": "Business name",
+    "gstin": "GSTIN",
+    "gstinHint": "15 characters. It is printed on your tax invoice."
+  },
+  "billing": {
+    "same": "Billing address is the same as the delivery address",
+    "title": "Billing address",
+    "name": "Name on the invoice"
+  },
+  "shipping": {
+    "standard": "Standard delivery",
+    "transport": "Dispatch by courier / transport",
+    "eta": "Estimated delivery {from} – {to}",
+    "afterProduction": "Made to order: we confirm the dispatch date after the order is confirmed.",
+    "enterPincode": "Enter your PIN code to see the delivery estimate.",
+    "unserviceable": "Sorry, we cannot deliver to this PIN code yet. Try another address or contact us.",
+    "addForFree": "Add {amount} more for free delivery.",
+    "freeUnlocked": "Free delivery on orders above {amount}."
+  },
+  "payment": {
+    "online": "Pay online",
+    "onlineText": "UPI, cards, net banking, wallets and EMI (where available), through Razorpay.",
+    "onlineTextB2b": "Pay the advance now by UPI, cards or net banking through Razorpay.",
+    "bank": "Bank transfer / UPI to our account",
+    "bankText": "NEFT, RTGS, IMPS or UPI. Share the UTR after paying; we verify it within {hours} hours.",
+    "cod": "Cash on delivery",
+    "codWithFee": "Cash on delivery (+{fee} COD fee)",
+    "codText": "Pay the courier in cash when the parcel arrives. We confirm the order with a one-time code.",
+    "codBlocked": {
+      "disabled": "Cash on delivery is not available.",
+      "limit": "Cash on delivery is not available for this order value. Please pay online.",
+      "zone": "Cash on delivery is not available in your state. Please pay online.",
+      "pincode": "Cash on delivery is not available for this PIN code. Please pay online.",
+      "courier": "The courier does not offer cash on delivery at this PIN code. Please pay online.",
+      "channel": "Cash on delivery is not available for bulk orders."
+    },
+    "noneTitle": "Online payment is being set up",
+    "noneText": "We cannot take payments on the website right now. Please contact us on WhatsApp or phone to place this order."
+  },
+  "summary": {
+    "title": "Order summary",
+    "toggle": "Order summary ({count, plural, one {# piece} other {# pieces}})",
+    "qty": "Qty {qty}",
+    "outOfStock": "Not enough stock. Update your cart.",
+    "madeToOrder": "Made to order",
+    "onQuote": "On quote",
+    "items": "Items ({count, plural, one {# piece} other {# pieces}})",
+    "itemsExGst": "Items ({count, plural, one {# piece} other {# pieces}}), excl. GST",
+    "customization": "Customization charges",
+    "discount": "Discount {code}",
+    "shipping": "Delivery",
+    "freight": "Freight (excl. GST)",
+    "shippingEstimate": "Estimate. Final charge after you enter the PIN code.",
+    "free": "Free",
+    "codFee": "COD fee",
+    "gst": "GST",
+    "total": "Total",
+    "inclGst": "Includes {gst} GST",
+    "advanceNow": "Advance to pay now ({percent}%)",
+    "balanceLater": "Balance, payable later"
+  },
+  "coupon": {
+    "have": "Have a coupon code?",
+    "label": "Coupon code",
+    "placeholder": "Enter code",
+    "apply": "Apply",
+    "remove": "Remove",
+    "applied": "Coupon {code} applied.",
+    "removed": "Coupon removed.",
+    "saving": "{code}: you save {amount}",
+    "freeShipping": "{code}: free delivery",
+    "errors": {
+      "not_found": "This coupon code is not valid.",
+      "inactive": "This coupon is not active.",
+      "not_started": "This coupon is not active yet.",
+      "expired": "This coupon has expired.",
+      "usage_limit": "This coupon has been fully used.",
+      "per_user_limit": "You have already used this coupon.",
+      "min_order": "Your order is below the minimum value for this coupon.",
+      "first_order_only": "This coupon is only for your first order.",
+      "channel": "This coupon cannot be used for this type of order."
+    }
+  },
+  "tax": {
+    "title": "Tax breakup",
+    "taxable": "Taxable value",
+    "cgst": "CGST",
+    "sgst": "SGST",
+    "igst": "IGST",
+    "total": "Total payable",
+    "noteIntra": "Place of supply: {state} (same state as us, so CGST + SGST apply).",
+    "noteInter": "Place of supply: {state} (inter-state supply, so IGST applies).",
+    "noteUnknown": "The CGST + SGST or IGST split is decided by your delivery state."
+  },
+  "consent": {
+    "reminder": "If I do not finish this order, you may remind me once by email or WhatsApp."
+  },
+  "blockers": {
+    "empty": "Your cart is empty.",
+    "quote": "Some items need a custom quotation and cannot be ordered directly.",
+    "moq": "One or more products are below the minimum order quantity.",
+    "stock": "Some items are no longer available in the quantity you chose.",
+    "unserviceable": "We cannot deliver to this PIN code yet. Choose another address.",
+    "backToCart": "Back to cart"
+  },
+  "place": {
+    "pay": "Pay {amount} securely",
+    "advance": "Pay advance {amount}",
+    "bank": "Place order and see bank details",
+    "cod": "Place order: pay {amount} on delivery",
+    "secureNote": "You complete the payment in Razorpay’s secure window. We never store card details.",
+    "reviewNote": "By placing the order you agree to our terms, shipping and return policies."
+  },
+  "placed": {
+    "cod": "Order placed. Enter the code we sent you to confirm it.",
+    "bank": "Order placed. Complete the bank transfer to confirm it.",
+    "payLater": "Order saved. We could not open the payment window, so pay from this page."
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "rateLimited": "Too many attempts. Please wait a few minutes and try again.",
+    "bot": "We could not verify this request. Please reload the page and try again.",
+    "captcha": "Please complete the security check and try again.",
+    "checkFields": "Please check the highlighted fields.",
+    "b2bOnly": "Bulk checkout is available to approved business accounts.",
+    "emptyCart": "Your cart is empty.",
+    "needsQuote": "Some items need a custom quotation. Please request a quote from your cart.",
+    "belowMoq": "One or more products are below the minimum order quantity. Please update your cart.",
+    "stock": "Some items just went out of stock. Please update your cart.",
+    "unserviceable": "We cannot deliver to this PIN code yet.",
+    "methodUnavailable": "This payment method is not available for this order. Please choose another.",
+    "totalChanged": "Prices or charges changed while you were checking out. Please review the updated total and place the order again.",
+    "addressNotFound": "We could not find the selected address. Please enter it again.",
+    "orderNotFound": "We could not find this order.",
+    "name": "Enter the full name",
+    "phone": "Enter a valid 10-digit Indian mobile number",
+    "email": "Enter a valid email address",
+    "line1": "Enter house / street details",
+    "city": "Enter the city",
+    "state": "Select a state",
+    "pincode": "Enter a valid 6-digit PIN code",
+    "gstin": "Enter a valid 15-character GSTIN",
+    "utr": "Enter a valid UTR / reference number (8–30 letters and digits)",
+    "amount": "Enter the amount you paid",
+    "duplicate": "This order was already placed. Check your messages or My orders before trying again."
+  },
+  "pay": {
+    "eyebrow": "Payment",
+    "title": "Complete your payment",
+    "orderNumber": "Order {number}",
+    "amountDue": "Amount due now",
+    "amountFull": "Amount to pay",
+    "amountAdvance": "Advance to pay now ({percent}% of the order)",
+    "amountBalance": "Balance to pay",
+    "orderTotal": "Order total",
+    "paidSoFar": "Paid so far",
+    "onlineTitle": "Pay online",
+    "onlineText": "UPI, cards, net banking, wallets and EMI (where available), through Razorpay.",
+    "alreadyPaid": "This order is already paid.",
+    "confirming": "Your earlier payment is still being confirmed by the bank. Please wait a moment.",
+    "confirmingTitle": "Confirming your payment…",
+    "confirmingText": "Please do not press back or pay again. This usually takes a few seconds.",
+    "timeoutTitle": "Your payment is still being confirmed",
+    "timeoutText": "This is taking longer than usual. If money was deducted, it will be matched to your order automatically and we will message you. You do not need to pay again.",
+    "viewOrder": "View your order",
+    "backToOrder": "← Back to the order",
+    "closedTitle": "This order is closed",
+    "closedText": "No payment is needed for a cancelled or refunded order.",
+    "codTitle": "This is a cash on delivery order",
+    "codText": "Confirm it with the one-time code we sent you.",
+    "codCollect": "You pay the courier in cash on delivery.",
+    "nothingDueTitle": "Nothing to pay right now",
+    "nothingDueText": "We have received your payment for this order.",
+    "verifyingTitle": "We are verifying your payment",
+    "verifyingText": "You reported a payment of {amount} (UTR {utr}). We match it with our bank statement, usually within {hours} hours, and confirm your order by message.",
+    "failedTitle": "Your last payment attempt did not go through",
+    "failedText": "You can try again below. If money left your account for a failed attempt, your bank returns it automatically, usually within 5–7 working days.",
+    "submitted": "Thank you. We will verify your payment and confirm the order.",
+    "errors": {
+      "load": "We could not open the payment window. Check your connection and try again.",
+      "start": "We could not start the payment. Please try again.",
+      "failed": "The payment did not go through. Please try again.",
+      "signature": "We could not verify this payment. If money was deducted, it will be matched automatically. Please contact us with your order number.",
+      "nothingDue": "There is nothing to pay on this order right now.",
+      "unavailable": "Online payment is not available right now. Please use bank transfer / UPI or contact us.",
+      "amountTooHigh": "The amount is more than what is due on this order ({max}).",
+      "proof": "We could not accept this file."
+    }
+  },
+  "bank": {
+    "title": "Bank transfer / UPI to our account",
+    "intro": "Pay {amount} with any UPI app or by NEFT / RTGS / IMPS, and mention {order} in the remarks.",
+    "qrAlt": "UPI QR code to pay {amount}",
+    "qrHint": "Scan with any UPI app. The amount and order number are filled in.",
+    "openUpiApp": "Open UPI app",
+    "upiId": "UPI ID",
+    "accountName": "Account name",
+    "accountNumber": "Account number",
+    "ifsc": "IFSC",
+    "bankName": "Bank",
+    "reference": "Remarks / reference",
+    "copy": "Copy {field}",
+    "form": {
+      "title": "Already paid? Tell us the UTR",
+      "text": "We verify each transfer against our bank statement, usually within {hours} hours. Your order is confirmed after verification.",
+      "method": "Paid by",
+      "methodUpi": "UPI",
+      "methodBank": "Bank transfer (NEFT / RTGS / IMPS)",
+      "amount": "Amount paid (₹)",
+      "utr": "UTR / transaction reference number",
+      "utrHint": "The 12-digit UPI reference or the bank UTR shown in your payment receipt.",
+      "proof": "Payment screenshot (optional)",
+      "proofHint": "JPG, PNG, WebP or PDF, up to 5 MB.",
+      "submit": "Submit payment details"
+    }
+  },
+  "cod": {
+    "title": "One last step: confirm your cash on delivery order",
+    "text": "If you gave an email address, we sent a 6-digit code to it. Enter the code to confirm the order so we can pack it.",
+    "codeLabel": "6-digit code",
+    "confirm": "Confirm order",
+    "hint": "No code, or no email on the order? Our team will call you on your phone number to confirm it. You can also request a new code.",
+    "resend": "Send a new code",
+    "resent": "We sent a new code.",
+    "confirmed": "Order confirmed. Thank you!",
+    "errors": {
+      "wrong": "That code is not correct. Please check and try again.",
+      "expired": "This code has expired. Request a new code.",
+      "locked": "Too many wrong attempts. Request a new code.",
+      "notNeeded": "This order does not need a confirmation code.",
+      "tooManyCodes": "You have requested several codes. Please wait 10 minutes, or we will call you to confirm."
+    }
+  },
+  "order": {
+    "metaTitle": "Order {number}",
+    "eyebrow": "Your order",
+    "number": "Order",
+    "title": {
+      "confirmed": "Thank you! Your order is confirmed.",
+      "cod": "Order received. Please confirm it.",
+      "unpaid": "Your order is saved. Payment is pending.",
+      "transfer": "Order placed. Complete the payment to confirm it.",
+      "verifying": "Thank you! We are verifying your payment.",
+      "cancelled": "This order was cancelled.",
+      "update": "Here is the latest on your order."
+    },
+    "lead": {
+      "confirmed": "We have received your order. We will send you an update each time it moves forward.",
+      "cod": "Enter the one-time code below so we know the order is genuine. Without it, our team will call you before packing.",
+      "unpaid": "We have not received a payment for this order yet. If you just paid, this page updates by itself in a moment.",
+      "transfer": "Your order is reserved. Pay by UPI or bank transfer and share the UTR so we can confirm it.",
+      "verifying": "We are matching your payment with our bank statement, usually within {hours} hours. You do not need to do anything.",
+      "cancelled": "If you paid for this order, the refund goes back to the original payment method.",
+      "update": "Track every step below. We message you at each milestone."
+    },
+    "payNowTitle": "{amount} to pay",
+    "payNowOnline": "Retry the online payment or switch to UPI / bank transfer.",
+    "payNowTransfer": "See our bank details and UPI QR, then share the UTR. You can also pay online.",
+    "payNowCta": "Pay now",
+    "payNowCtaTransfer": "View payment details",
+    "balanceTitle": "Balance due: {amount}",
+    "balanceText": "You can pay the balance online or by bank transfer at any time.",
+    "balanceCta": "Pay balance",
+    "next": {
+      "title": "What happens next",
+      "codConfirm": "Confirm the order with the one-time code (or on our confirmation call).",
+      "codPay": "Keep {amount} ready in cash for the courier.",
+      "pay": "Complete the payment to confirm the order.",
+      "verify": "We verify your payment, usually within {hours} hours.",
+      "pack": "We quality-check and pack your order, usually within {days, plural, =0 {the same working day} one {# working day} other {# working days}}.",
+      "production": "Your order goes into production. We share the dispatch date once it is scheduled.",
+      "updates": "You get production and quality-check updates on this page and by message.",
+      "track": "When it ships, we send the courier name and tracking number.",
+      "invoice": "Your GST tax invoice will be available on this page."
+    },
+    "deliverTo": "Delivering to",
+    "gstin": "GSTIN",
+    "helpTitle": "Track or get help",
+    "trackCta": "Track this order",
+    "viewInAccount": "View in my account",
+    "invoice": "Download tax invoice",
+    "proforma": "Download proforma invoice",
+    "whatsappCta": "Chat on WhatsApp",
+    "whatsappText": "Hello, I need help with my order {number}.",
+    "trackHint": "Track any time at /track with order number {number} and your mobile number."
+  }
+}

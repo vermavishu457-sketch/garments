@@ -21,6 +21,7 @@ const SUPABASE_STUBS = /* sql */ `
   create role service_role nologin bypassrls;
 
   create schema if not exists extensions;
+  grant usage on schema extensions to anon, authenticated, service_role;
   create schema auth;
   create table auth.users (
     id uuid primary key default gen_random_uuid(),

@@ -1,1 +1,6 @@
-{}
+{
+  "consent": {
+    "pixelNote": "This includes the Meta Pixel, which measures visits that come from our Facebook and Instagram ads.",
+    "settings": "Cookie settings"
+  }
+}

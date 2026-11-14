@@ -5,8 +5,9 @@ type Cell = string | number | boolean | null | undefined;
 function escapeCell(value: Cell): string {
   if (value === null || value === undefined) return '';
   let text = String(value);
-  // neutralise spreadsheet formula injection
-  if (/^[=+\-@\t\r]/.test(text)) text = `'${text}`;
+  // Neutralise spreadsheet formula injection in TEXT cells. Real numbers (e.g. a refund of -500)
+  // must stay numbers, so they are never prefixed.
+  if (typeof value !== 'number' && /^[=+\-@\t\r]/.test(text)) text = `'${text}`;
   return /[",\n\r]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
 }
 

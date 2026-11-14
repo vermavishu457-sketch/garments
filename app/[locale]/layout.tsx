@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { getMessages, setRequestLocale } from 'next-intl/server';
 import type { ReactNode } from 'react';
-import { Toaster } from '@/components/ui/toaster';
+import { LazyToaster } from '@/components/ui/LazyToaster';
 import { getSiteSettings } from '@/lib/data/settings';
 import { SITE_URL } from '@/lib/env';
 import { pickMessages } from '@/lib/i18n/messages';
@@ -78,7 +78,7 @@ export default async function RootLayout({
           messages={pickMessages(messages, ['common', 'forms', 'cart'])}
         >
           {children}
-          <Toaster />
+          <LazyToaster />
         </NextIntlClientProvider>
       </body>
     </html>

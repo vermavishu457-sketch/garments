@@ -1,6 +1,6 @@
 import 'server-only';
 
-import { Suspense, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { getSiteSettings } from '@/lib/data/settings';
 import type { SiteSettings } from '@/lib/data/settings-schema';
 import type { Locale } from '@/lib/i18n/routing';
@@ -15,8 +15,8 @@ import type { BlockContext } from './types';
 /**
  * Renders a page's blocks on the server.
  *  · every block's props are validated with Zod first; invalid → skipped (hint in preview)
- *  · each block is isolated: try/catch around its own render + an error boundary
- *    for anything deeper, so one broken block never takes the page down
+ *  · each block is isolated: try/catch around its own render (data loading) + an error
+ *    boundary for client-side render errors, so one broken block never takes the page down
  *  · block 0 gets `isFirst` (priority image, no entry animation) – it holds the LCP element
  *  · visibility toggles are plain CSS classes; hidden-on-mobile blocks still
  *    exist in the HTML for crawlers but do not download their lazy images
@@ -122,10 +122,11 @@ export async function PageBlocks({
               !block.visibility.desktop && 'lg:hidden',
             )}
           >
+            {/* No <Suspense> here on purpose: a suspended block would be streamed as a hidden
+                segment that needs JavaScript to reveal. Awaiting it inline keeps every block's
+                HTML in the document for no-JS visitors and crawlers. */}
             <BlockErrorBoundary label={block.type} preview={preview}>
-              <Suspense fallback={null}>
-                <SafeBlock block={block} ctx={ctx} updatedAt={updatedLabel} />
-              </Suspense>
+              <SafeBlock block={block} ctx={ctx} updatedAt={updatedLabel} />
             </BlockErrorBoundary>
           </section>
         );

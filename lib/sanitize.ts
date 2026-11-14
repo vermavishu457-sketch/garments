@@ -115,7 +115,14 @@ export function sanitizeCustomHtml(html: string | null | undefined): string {
 
 /** Plain text only (names, messages from public forms). */
 export function sanitizePlainText(value: string | null | undefined, maxLength = 5000): string {
+  // sanitize-html strips every tag but returns HTML-escaped text. The result is stored as
+  // PLAIN text (React escapes it again on output), so decode the entities back.
   return sanitizeHtml(value ?? '', { allowedTags: [], allowedAttributes: {} })
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&amp;/g, '&')
     .replace(/\u0000/g, '')
     .trim()
     .slice(0, maxLength);

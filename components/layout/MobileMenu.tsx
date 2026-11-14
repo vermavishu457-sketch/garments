@@ -1,12 +1,12 @@
 'use client';
 
-import { Menu } from 'lucide-react';
-import { useState, type ReactNode } from 'react';
-import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from '@/components/ui/dialog';
+import { Menu, X } from 'lucide-react';
+import { useRef, type ReactNode } from 'react';
 
 /**
- * Simple mobile drawer. The menu markup is rendered on the server and passed as
- * children; this island only opens/closes it (and closes on link click).
+ * Mobile drawer built on the native <dialog> element: focus trapping, Escape and the
+ * backdrop come from the browser, so this island is a few hundred bytes instead of a
+ * dialog library. The menu markup is rendered on the server and passed as children.
  */
 export function MobileMenu({
   children,
@@ -19,29 +19,45 @@ export function MobileMenu({
   title: string;
   closeLabel: string;
 }) {
-  const [open, setOpen] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const close = () => dialog.current?.close();
   return (
-    <Sheet open={open} onOpenChange={setOpen}>
-      <SheetTrigger
-        className="grid size-11 place-items-center rounded-md transition-colors hover:bg-foreground/5 lg:hidden"
+    <>
+      <button
+        type="button"
         aria-label={label}
+        aria-haspopup="dialog"
+        onClick={() => dialog.current?.showModal()}
+        className="grid size-11 place-items-center rounded-md transition-colors hover:bg-foreground/5 lg:hidden"
       >
         <Menu className="size-6" aria-hidden="true" />
-      </SheetTrigger>
-      <SheetContent side="left" closeLabel={closeLabel} className="gap-0 p-0">
-        <SheetTitle className="border-b border-border px-5 py-4 font-display text-xl font-medium">
-          {title}
-        </SheetTitle>
-        <SheetDescription className="sr-only">{label}</SheetDescription>
-        <div
-          className="flex-1 overflow-y-auto"
-          onClick={(event) => {
-            if ((event.target as HTMLElement).closest('a')) setOpen(false);
-          }}
-        >
-          {children}
+      </button>
+      <dialog
+        ref={dialog}
+        aria-label={title}
+        data-lenis-prevent
+        className="mobile-drawer"
+        onClick={(event) => {
+          // close on backdrop tap and after choosing a link
+          const target = event.target as HTMLElement;
+          if (target === event.currentTarget || target.closest('a')) close();
+        }}
+      >
+        <div className="flex h-full flex-col">
+          <div className="flex items-center justify-between border-b border-border py-2 pl-5 pr-2">
+            <p className="font-display text-xl font-medium">{title}</p>
+            <button
+              type="button"
+              onClick={close}
+              aria-label={closeLabel}
+              className="grid size-11 place-items-center rounded-md text-muted-foreground hover:bg-foreground/5 hover:text-foreground"
+            >
+              <X className="size-5" aria-hidden="true" />
+            </button>
+          </div>
+          <div className="flex-1 overflow-y-auto overscroll-contain">{children}</div>
         </div>
-      </SheetContent>
-    </Sheet>
+      </dialog>
+    </>
   );
 }

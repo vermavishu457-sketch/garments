@@ -161,6 +161,12 @@ export async function transitionOrder(
     if (restockError) console.error('[orders] restock failed', restockError);
   }
 
+  // A cancelled order that was never paid gives its coupon use back (usage limits stay accurate).
+  if (to === 'cancelled' && Number(order.amount_paid) <= 0 && order.coupon_code) {
+    const { error: couponError } = await supabase.from('coupon_redemptions').delete().eq('order_id', orderId);
+    if (couponError) console.error('[orders] coupon release failed', couponError);
+  }
+
   await addOrderEvent(orderId, {
     type: 'status_change',
     fromStatus: order.status,

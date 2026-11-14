@@ -1,1 +1,83 @@
-{}
+{
+  "meta": {
+    "title": "Track your order",
+    "description": "Track your {brand} order with the order number and your mobile number. See payment, production, dispatch and delivery status without signing in."
+  },
+  "page": {
+    "eyebrow": "Order tracking",
+    "title": "Track your order",
+    "intro": "Enter your order number and the mobile number you used on the order. No login needed."
+  },
+  "form": {
+    "orderNumber": "Order number",
+    "orderNumberHint": "It is in your confirmation email or message, for example ORD-2026-00001.",
+    "phone": "Mobile number",
+    "phoneHint": "The 10-digit number given for delivery.",
+    "submit": "Track order"
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "rateLimited": "Too many attempts. Please wait a few minutes and try again.",
+    "checkFields": "Please check the order number and mobile number.",
+    "notFound": "We could not find an order with this order number and mobile number. Please check both and try again.",
+    "orderNumber": "Enter the order number exactly as in your confirmation message",
+    "phone": "Enter a valid 10-digit Indian mobile number"
+  },
+  "result": {
+    "order": "Order",
+    "placedOn": "Placed on {date}",
+    "expectedDispatch": "Expected dispatch: {date}",
+    "paymentDue": "Payment of {amount} is pending for this order.",
+    "payNow": "Pay now",
+    "fullOrder": "Open the full order page →"
+  },
+  "sections": {
+    "timeline": "Order status",
+    "production": "Production progress",
+    "shipments": "{count, plural, one {Shipment} other {Shipments}}",
+    "items": "Items in this order"
+  },
+  "help": {
+    "title": "Help with tracking",
+    "whereTitle": "Where is my order number?",
+    "whereText": "It is in the confirmation message we send when the order is placed, and it is printed on your invoice.",
+    "accountTitle": "Have an account?",
+    "accountText": "See all your orders, invoices and returns in one place.",
+    "accountLink": "Go to my orders",
+    "contactTitle": "Need help?",
+    "contactText": "Share your order number and we will check the status for you.",
+    "whatsappCta": "Chat on WhatsApp",
+    "whatsappText": "Hello, I need help tracking my order."
+  },
+  "actions": {
+    "rateLimited": "Too many attempts. Please wait a few minutes and try again.",
+    "notFound": "We could not find this order in your account.",
+    "checkFields": "Please check the highlighted fields.",
+    "cancel": {
+      "reasonRequired": "Please tell us why you are cancelling (at least a few words).",
+      "tooLate": "This order can no longer be cancelled online because it is already being processed. Please contact us.",
+      "failed": "We could not cancel the order. Please refresh the page and try again.",
+      "done": "Your order has been cancelled.",
+      "doneRefund": "Your order has been cancelled. We will refund {amount} to your original payment method; banks usually take 5–7 working days after the refund is initiated.",
+      "doneVerification": "Your order has been cancelled. If the transfer you reported has reached us, we will refund it after verification."
+    },
+    "return": {
+      "reasonShort": "Please describe the problem in a little more detail.",
+      "noItems": "Select at least one item.",
+      "closed": "The return window for this order has closed, or the order is not delivered yet.",
+      "alreadyOpen": "A request for this order is already being handled.",
+      "badItems": "Please check the selected items and quantities.",
+      "defectOnly": "These items are made to order or customised, so only a defect claim (with photos) can be raised.",
+      "tooManyPhotos": "You can attach up to {max} photos.",
+      "photosRequired": "Please attach at least one photo of the defect.",
+      "failed": "We could not submit your request. Please try again.",
+      "done": "Your request has been submitted. Our team will contact you."
+    },
+    "feedback": {
+      "ratingRequired": "Please choose a rating from 1 to 5.",
+      "notDelivered": "You can rate the order after it is delivered.",
+      "failed": "We could not save your feedback. Please try again.",
+      "done": "Thank you for your feedback."
+    }
+  }
+}

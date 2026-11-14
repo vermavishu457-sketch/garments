@@ -1,0 +1,187 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# A newer push to the same branch makes the older run pointless.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  NODE_VERSION: 22
+  NEXT_TELEMETRY_DISABLED: 1
+  # No Supabase / Razorpay keys on purpose: CI builds and tests the site in DEMO MODE
+  # (labelled demo catalog, read-only). Nothing here needs a secret.
+  NEXT_PUBLIC_SITE_URL: http://localhost:3000
+
+jobs:
+  verify:
+    name: Lint, types, database, tests, build, bundle budget
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      # Applies every migration to an in-memory Postgres and checks that RLS is on everywhere.
+      - name: Database migrations + RLS invariants
+        run: npm run db:check
+
+      - name: Unit tests
+        run: npx vitest run tests/unit
+
+      # Two customers, B2B buyer, staff, admin against the real policies (no Docker needed).
+      - name: RLS test suite
+        run: npm run test:rls
+
+      - name: Restore Next.js build cache
+        uses: actions/cache@v4
+        with:
+          path: .next/cache
+          key: next-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-${{ hashFiles('**/*.ts', '**/*.tsx', '!node_modules/**') }}
+          restore-keys: |
+            next-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-
+
+      - name: Build (demo mode)
+        run: npm run build
+
+      # Fails if GSAP / ScrollTrigger / Lenis / three.js is in any page's initial JavaScript.
+      - name: Mobile bundle check (zero animation JS on phones)
+        run: npm run perf:mobile-bundle
+
+      # Fails if a page exceeds the initial-JS budget or an image in /public is too large.
+      - name: Performance budget
+        run: npm run perf:budget
+
+      - name: Upload bundle report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bundle-report
+          path: .next/perf/
+          if-no-files-found: warn
+          retention-days: 30
+
+      # The exact build that passed the checks is reused by the Lighthouse and e2e jobs.
+      - name: Pack build output
+        run: tar --exclude='.next/cache' -czf next-build.tgz .next
+
+      - name: Upload build output
+        uses: actions/upload-artifact@v4
+        with:
+          name: next-build
+          path: next-build.tgz
+          retention-days: 3
+
+  lighthouse:
+    name: Lighthouse CI (${{ matrix.profile }})
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - profile: mobile
+            config: lighthouserc.json
+          - profile: desktop
+            config: lighthouserc.desktop.json
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Download build output
+        uses: actions/download-artifact@v4
+        with:
+          name: next-build
+
+      - name: Unpack build output
+        run: tar -xzf next-build.tgz
+
+      # Targets (lighthouserc*.json): performance ≥ 90 mobile / ≥ 95 desktop, SEO 100,
+      # accessibility ≥ 95, LCP ≤ 2.0 s, CLS ≤ 0.05, TBT ≤ 200 ms (lab proxy for INP).
+      - name: Run Lighthouse CI
+        run: npm run lhci -- --config=${{ matrix.config }}
+
+      - name: Upload Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-${{ matrix.profile }}
+          path: .lighthouseci/
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 30
+
+  # Demo-mode browser tests (no backend). The backend specs in tests/e2e/backend skip
+  # themselves unless E2E_SUPABASE is set – see docs/TESTING.md to run them against a
+  # disposable Supabase project.
+  # Optional: a failure here is reported but does not block the merge. Remove
+  # `continue-on-error` once the suite has been stable on your runners for a while.
+  e2e:
+    name: Playwright e2e (demo mode)
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Download build output
+        uses: actions/download-artifact@v4
+        with:
+          name: next-build
+
+      - name: Unpack build output
+        run: tar -xzf next-build.tgz
+
+      - name: Run Playwright (desktop + mobile projects)
+        run: npm run test:e2e
+
+      - name: Upload Playwright report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 14

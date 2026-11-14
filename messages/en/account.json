@@ -1,1 +1,501 @@
-{}
+{
+  "nav": {
+    "label": "Account",
+    "skip": "Skip to content",
+    "overview": "Overview",
+    "orders": "Orders",
+    "quotes": "Quotes",
+    "samples": "Samples",
+    "invoices": "Invoices",
+    "addresses": "Addresses",
+    "business": "Business account",
+    "notifications": "Notifications",
+    "profile": "Profile",
+    "admin": "Admin panel",
+    "backToSite": "Back to site",
+    "signOut": "Sign out",
+    "customer": "Customer",
+    "businessBadge": "Business account"
+  },
+  "overview": {
+    "metaTitle": "My account",
+    "greeting": "Hello, {name}",
+    "greetingPlain": "Hello",
+    "intro": "Your orders, quotes, invoices and saved details.",
+    "deniedTitle": "You do not have access to the admin panel",
+    "deniedText": "This account is a customer account. If you are a team member, ask an admin to give you access.",
+    "stats": {
+      "orders": "Orders",
+      "openQuotes": "Open quotes",
+      "business": "Business account"
+    },
+    "recentOrders": "Recent orders",
+    "viewAll": "View all orders",
+    "quickLinks": "Quick links",
+    "links": {
+      "catalog": "Browse the catalog",
+      "bulkQuote": "Request a bulk quote",
+      "howToOrder": "How to order and pay",
+      "addresses": "Saved addresses",
+      "invoices": "Download invoices",
+      "profile": "Profile and language"
+    },
+    "b2b": {
+      "none": {
+        "title": "Buying for a shop, brand, school or company?",
+        "text": "Register your business with your GST number to request wholesale pricing and bulk checkout.",
+        "cta": "Register as Business / Retailer"
+      },
+      "pending": {
+        "title": "Your business account is under review",
+        "text": "Our team is checking your details. We will notify you by email and WhatsApp once it is approved.",
+        "cta": "View application"
+      },
+      "approved": {
+        "title": "Business account approved",
+        "text": "Wholesale price tiers and bulk checkout are unlocked for your account.",
+        "cta": "View business account"
+      },
+      "rejected": {
+        "title": "Your business application was not approved",
+        "text": "You can correct your details and apply again.",
+        "cta": "Apply again"
+      }
+    }
+  },
+  "orders": {
+    "title": "My orders",
+    "intro": "Retail and bulk orders placed with this account.",
+    "channel": {
+      "d2c": "Retail order",
+      "b2b": "Bulk order"
+    },
+    "balanceDue": "{amount} due",
+    "emptyTitle": "No orders yet",
+    "emptyText": "Orders you place while signed in appear here. Guest orders placed with the same verified email or mobile number are added automatically.",
+    "emptyCta": "Browse the catalog",
+    "pagination": "Order pages",
+    "previous": "Previous",
+    "next": "Next",
+    "pageStatus": "Page {page} of {pages}",
+    "noMore": "No more orders on this page.",
+    "backToFirst": "Back to the first page"
+  },
+  "order": {
+    "metaTitle": "Order details",
+    "back": "All orders",
+    "title": "Order {number}",
+    "placedOn": "Placed on {date}",
+    "payNow": "Pay now · {amount}",
+    "payBalance": "Pay balance · {amount}",
+    "verifyingTitle": "We are verifying your payment",
+    "verifyingText": "Bank transfers and UPI payments are checked by our accounts team, usually within {hours} hours. You will be notified as soon as it is confirmed.",
+    "cancelledTitle": "This order was cancelled",
+    "codNote": "Cash on delivery: please keep {amount} ready for the courier.",
+    "expectedDispatch": "Expected dispatch: {date}",
+    "notes": "Your note",
+    "creditDue": "Payment due by {date}",
+    "shippingAddress": "Delivery address",
+    "billingAddress": "Billing address",
+    "gstin": "GSTIN",
+    "steps": {
+      "pending_payment": "Order placed",
+      "confirmed": "Confirmed",
+      "in_production": "In production",
+      "qc": "Quality check",
+      "packed": "Packed",
+      "dispatched": "Dispatched",
+      "out_for_delivery": "Out for delivery",
+      "delivered": "Delivered"
+    },
+    "timeline": {
+      "title": "Order progress",
+      "progress": "Order progress steps",
+      "done": "completed",
+      "current": "current step",
+      "offPath": "Current status: {status}",
+      "updates": "Updates"
+    },
+    "eventTypes": {
+      "status_change": "Status updated",
+      "payment": "Payment update",
+      "shipment": "Shipping update",
+      "production": "Production update",
+      "note": "Note from our team",
+      "return": "Return update",
+      "refund": "Refund update",
+      "update": "Order update"
+    },
+    "items": {
+      "title": "Items ({count})",
+      "sku": "SKU",
+      "qtyPrice": "{qty} × {price}",
+      "plusGst": "+ {percent}% GST",
+      "customization": "Customization",
+      "logoPrint": "Logo print",
+      "logoEmbroidery": "Logo embroidery",
+      "wovenLabel": "Woven label",
+      "hangTag": "Hang tag",
+      "customPackaging": "Custom packaging"
+    },
+    "totals": {
+      "title": "Payment summary",
+      "subtotal": "Subtotal (before GST)",
+      "discount": "Discount",
+      "discountCoupon": "Discount ({code})",
+      "shipping": "Shipping",
+      "free": "Free",
+      "codFee": "COD fee",
+      "cgst": "CGST",
+      "sgst": "SGST",
+      "igst": "IGST",
+      "total": "Total (incl. GST)",
+      "advance": "Advance to start production",
+      "paid": "Paid",
+      "refunded": "Refunded",
+      "balance": "Balance due",
+      "method": "Payment method"
+    },
+    "paymentMethod": {
+      "razorpay": "Online (Razorpay)",
+      "upi": "UPI",
+      "bank_transfer": "Bank transfer",
+      "cod": "Cash on delivery",
+      "cheque": "Cheque",
+      "cash": "Cash",
+      "credit": "Credit terms"
+    },
+    "payments": {
+      "title": "Payments",
+      "none": "No payments recorded yet.",
+      "utr": "UTR",
+      "kind": {
+        "full": "Full payment",
+        "advance": "Advance",
+        "balance": "Balance",
+        "sample": "Sample",
+        "other": "Payment"
+      },
+      "status": {
+        "created": "Started",
+        "pending": "Verifying",
+        "captured": "Received",
+        "failed": "Failed",
+        "rejected": "Not verified",
+        "refunded": "Refunded"
+      }
+    },
+    "shipment": {
+      "title": "Shipping",
+      "byCourier": "Courier shipment",
+      "byTransport": "Transport dispatch",
+      "courier": "Courier",
+      "awb": "AWB / tracking number",
+      "transporter": "Transporter",
+      "lr": "LR number",
+      "eway": "E-way bill number",
+      "shippedOn": "Dispatched on",
+      "deliveredOn": "Delivered on",
+      "detailsSoon": "Tracking details will appear here once the parcel is handed over.",
+      "track": "Track on the courier website",
+      "moreEvents": "Show {count} earlier updates",
+      "status": {
+        "pending": "Preparing",
+        "label_created": "Label created",
+        "pickup_scheduled": "Pickup scheduled",
+        "in_transit": "In transit",
+        "out_for_delivery": "Out for delivery",
+        "delivered": "Delivered",
+        "delivery_failed": "Delivery attempt failed",
+        "rto_initiated": "Returning to us",
+        "rto_delivered": "Returned to us",
+        "cancelled": "Cancelled"
+      }
+    },
+    "production": {
+      "title": "Production",
+      "stage": "Stage: {stage}",
+      "percent": "{percent}% complete",
+      "plannedEnd": "Planned completion: {date}",
+      "completedOn": "Production completed on {date}"
+    },
+    "documents": {
+      "title": "Documents",
+      "none": "Your proforma and GST tax invoice will appear here once they are issued."
+    },
+    "reorder": {
+      "title": "Reorder",
+      "text": "Open a product to choose sizes and quantities and add it to your cart again."
+    },
+    "cancel": {
+      "title": "Cancel this order",
+      "text": "You can cancel until production or dispatch starts. If you have already paid, our team will process your refund as per the cancellation policy.",
+      "reason": "Reason for cancelling",
+      "hint": "This helps us improve.",
+      "confirm": "Cancel this order? This cannot be undone.",
+      "submit": "Cancel order"
+    },
+    "return": {
+      "title": "Return, exchange or report a defect",
+      "until": "You can raise a request until {date}.",
+      "historyTitle": "Return and defect requests",
+      "type": "What would you like to do?",
+      "kinds": {
+        "return": "Return for a refund",
+        "exchange": "Exchange (size or colour)",
+        "defect_claim": "Report a defect"
+      },
+      "items": "Which items?",
+      "qty": "Qty",
+      "reason": "What is the problem?",
+      "reasonHint": "Describe the issue: wrong size, damage, stitching or print defect, and how many pieces are affected.",
+      "photos": "Photos",
+      "photosHint": "Up to {max} photos, 10 MB in total (JPG, PNG or WebP). Clear photos of the problem help us resolve it faster.",
+      "photosTooLarge": "Please attach at most {max} photos, 10 MB in total.",
+      "pickItems": "Select at least one item.",
+      "submit": "Submit request",
+      "status": {
+        "requested": "Under review",
+        "approved": "Approved",
+        "rejected": "Not approved",
+        "received": "Items received",
+        "refunded": "Refunded",
+        "exchanged": "Exchanged",
+        "closed": "Closed"
+      }
+    },
+    "feedback": {
+      "title": "How was this order?",
+      "overall": "Overall rating",
+      "quality": "Product quality",
+      "delivery": "Delivery",
+      "stars": "{count, plural, one {# star} other {# stars}}",
+      "comments": "Comments",
+      "allowTestimonial": "You may show my feedback on your website",
+      "allowTestimonialHint": "We only publish feedback with your permission.",
+      "submit": "Send feedback",
+      "thanks": "Thank you. You rated this order {rating} out of 5."
+    }
+  },
+  "invoices": {
+    "title": "Invoices",
+    "intro": "Proforma invoices and GST tax invoices for your orders, with the CGST + SGST or IGST breakup.",
+    "proforma": "Proforma invoice",
+    "tax": "Tax invoice",
+    "document": "Document",
+    "date": "Date",
+    "order": "Order",
+    "amount": "Order total",
+    "download": "Download",
+    "pdf": "PDF",
+    "downloadLabel": "Download {number} as PDF",
+    "emptyTitle": "No invoices yet",
+    "emptyText": "A proforma invoice is issued when a bulk order is confirmed, and the GST tax invoice when the order is billed."
+  },
+  "addresses": {
+    "title": "Addresses",
+    "intro": "Saved delivery and billing addresses for faster checkout.",
+    "add": "Add address",
+    "addTitle": "Add an address",
+    "editTitle": "Edit address",
+    "edit": "Edit",
+    "delete": "Delete",
+    "deleteConfirm": "Delete this address?",
+    "makeDefault": "Make default",
+    "default": "Default",
+    "billing": "Billing",
+    "save": "Save address",
+    "cancel": "Cancel",
+    "saved": "Address saved.",
+    "deleted": "Address deleted.",
+    "defaultSet": "Default address updated.",
+    "notFound": "This address no longer exists.",
+    "limit": "You can save up to {max} addresses. Delete one to add another.",
+    "emptyTitle": "No saved addresses yet",
+    "labels": {
+      "Home": "Home",
+      "Office": "Office",
+      "Shop": "Shop",
+      "Warehouse": "Warehouse",
+      "Other": "Other"
+    },
+    "fields": {
+      "label": "Address type",
+      "name": "Full name",
+      "phone": "Mobile number",
+      "pincode": "PIN code",
+      "line1": "House / shop number, building, street",
+      "line2": "Area, landmark (optional)",
+      "city": "City / town",
+      "state": "State",
+      "statePlaceholder": "Select a state",
+      "isDefault": "Use as my default delivery address",
+      "isBilling": "Use as billing address"
+    }
+  },
+  "business": {
+    "title": "Business account",
+    "intro": "For retailers, wholesalers, brands, schools and corporates buying in bulk.",
+    "statusShort": {
+      "none": "Not registered",
+      "pending": "Under review",
+      "approved": "Approved",
+      "rejected": "Not approved"
+    },
+    "benefits": {
+      "pricing": {
+        "title": "Wholesale pricing",
+        "text": "See quantity-based price tiers once your account is approved."
+      },
+      "checkout": {
+        "title": "Bulk checkout",
+        "text": "Order by size and colour with a GST invoice in your business name."
+      },
+      "credit": {
+        "title": "Credit terms",
+        "text": "May be offered to approved buyers at our discretion."
+      }
+    },
+    "formTitle": "Register as Business / Retailer",
+    "formIntro": "We verify every application before unlocking wholesale pricing.",
+    "fields": {
+      "name": "Business name",
+      "gstin": "GST number (GSTIN)",
+      "gstinHint": "15 characters, as printed on your GST certificate.",
+      "pan": "PAN",
+      "optional": "optional",
+      "type": "Business type",
+      "volume": "Expected monthly volume",
+      "city": "City",
+      "state": "State",
+      "choose": "Select"
+    },
+    "types": {
+      "retailer": "Retailer / shop",
+      "wholesaler": "Wholesaler / distributor",
+      "brand": "Brand / private label",
+      "school": "School / institution",
+      "corporate": "Corporate / company",
+      "other": "Other"
+    },
+    "volumes": {
+      "under500": "Under 500 pieces",
+      "from500": "500 to 2,000 pieces",
+      "from2000": "2,000 to 10,000 pieces",
+      "above10000": "Above 10,000 pieces"
+    },
+    "gstinValid": "Valid GSTIN format",
+    "gstinValidState": "Valid GSTIN · registered in {state}",
+    "gstinInvalid": {
+      "format": "This does not look like a GSTIN. Check the 15 characters.",
+      "state": "The first two digits are not a valid state code.",
+      "checksum": "The GSTIN check digit does not match. Please re-check each character."
+    },
+    "consent": "By submitting, you confirm these details are correct. We may contact you by phone, email or WhatsApp to verify your business.",
+    "submit": "Submit for approval",
+    "resubmit": "Apply again",
+    "submitted": "Application submitted. We will review it and notify you.",
+    "alreadyPending": "Your application is already under review.",
+    "alreadyApproved": "Your business account is already approved.",
+    "submittedDetails": "Business details",
+    "pending": {
+      "title": "Under review",
+      "text": "Thank you. Our team is verifying your business details. We will notify you by email and WhatsApp when your account is approved. Until then you can shop at retail prices."
+    },
+    "approved": {
+      "title": "Approved: wholesale pricing unlocked",
+      "text": "You can now see wholesale price tiers on product pages and use bulk checkout.",
+      "browse": "Browse wholesale catalog",
+      "quote": "Request a bulk quote"
+    },
+    "rejected": {
+      "title": "Application not approved",
+      "text": "We could not approve your business account with the details provided. Please check your GST number and business details and apply again, or contact us for help."
+    },
+    "credit": {
+      "title": "Credit terms",
+      "limit": "Credit limit",
+      "terms": "Payment terms",
+      "net": "Net {days} days"
+    }
+  },
+  "profile": {
+    "title": "Profile",
+    "intro": "Your contact details, language and communication preferences.",
+    "detailsTitle": "Personal details",
+    "save": "Save changes",
+    "saved": "Profile updated.",
+    "passwordSaved": "Password updated.",
+    "fields": {
+      "name": "Full name",
+      "phone": "Mobile number",
+      "phoneHint": "Used for delivery and order updates.",
+      "language": "Language",
+      "languageHint": "Used for the website, emails and messages we send you.",
+      "whatsapp": "Send my order updates on WhatsApp",
+      "whatsappHint": "Order confirmation, dispatch and delivery messages on the mobile number above.",
+      "marketing": "Send me offers and new arrivals",
+      "marketingHint": "Occasional emails or messages. You can switch this off at any time."
+    },
+    "login": {
+      "title": "Sign-in methods",
+      "text": "How you sign in to this account.",
+      "email": "Email",
+      "phone": "Mobile (OTP)",
+      "google": "Google",
+      "linked": "Connected"
+    },
+    "password": {
+      "title": "Change password",
+      "setTitle": "Set a password",
+      "setText": "You sign in without a password today. Set one to also sign in with your email and password.",
+      "current": "Current password",
+      "new": "New password",
+      "confirm": "Confirm new password",
+      "hint": "At least {min} characters, with a letter and a number.",
+      "show": "Show password",
+      "hide": "Hide password",
+      "change": "Change password",
+      "set": "Set password"
+    },
+    "signOutTitle": "Sign out",
+    "signOutText": "Sign out of your account on this device."
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "checkFields": "Please check the highlighted fields.",
+    "rateLimited": "Too many attempts. Please wait a few minutes and try again.",
+    "name": "Enter your full name.",
+    "language": "Choose a language.",
+    "phoneInvalid": "Enter a valid 10-digit Indian mobile number.",
+    "phoneForWhatsapp": "Add a mobile number to receive WhatsApp updates.",
+    "passwordMin": "Use at least 8 characters.",
+    "passwordMax": "Use 72 characters or fewer.",
+    "passwordWeak": "Use at least one letter and one number.",
+    "passwordMismatch": "The two passwords do not match.",
+    "samePassword": "Choose a password you have not used on this account.",
+    "sessionExpired": "Your session has expired. Please sign in again.",
+    "currentPasswordRequired": "Enter your current password.",
+    "currentPasswordWrong": "The current password is incorrect.",
+    "businessName": "Enter your business name.",
+    "businessType": "Select your business type.",
+    "volume": "Select your expected monthly volume.",
+    "city": "Enter your city.",
+    "state": "Select a state.",
+    "gstinFormat": "Enter a valid 15-character GSTIN.",
+    "gstinState": "The GSTIN state code (first two digits) is not valid.",
+    "gstinChecksum": "The GSTIN check digit does not match. Please re-check each character.",
+    "pan": "Enter a valid 10-character PAN.",
+    "panMismatch": "This PAN does not match the PAN inside your GSTIN."
+  },
+  "fieldErrors": {
+    "label": "Choose an address type.",
+    "name": "Enter the full name.",
+    "phone": "Enter a valid 10-digit Indian mobile number.",
+    "line1": "Enter the house / street details.",
+    "line2": "This line is too long.",
+    "city": "Enter the city.",
+    "state": "Select a state.",
+    "pincode": "Enter a valid 6-digit PIN code."
+  }
+}
