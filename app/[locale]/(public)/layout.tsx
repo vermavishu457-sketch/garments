@@ -1,6 +1,7 @@
 import { setRequestLocale } from 'next-intl/server';
 import { getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
+import { Analytics } from '@/components/analytics/Analytics';
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
 import { AnnouncementBar, DemoRibbon, MobileActionBar, WhatsAppFloat } from '@/components/layout/SiteChrome';
@@ -36,6 +37,8 @@ export default async function PublicLayout({
       <WhatsAppFloat settings={settings} />
       {/* Desktop-only animation bootstrap (≈1 KB). Loads GSAP/Lenis after idle; nothing on phones. */}
       <MotionRuntime />
+      {/* Consent-aware analytics: nothing third-party loads before consent + interaction. */}
+      <Analytics locale={locale} />
     </>
   );
 }
