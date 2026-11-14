@@ -1,0 +1,16 @@
+{
+  "card": {
+    "view": "देखें",
+    "demo": "डेमो",
+    "madeToOrder": "ऑर्डर पर बनता है",
+    "bulkOnly": "केवल बल्क ऑर्डर",
+    "moq": "MOQ {count} पीस"
+  },
+  "table": {
+    "category": "कैटेगरी",
+    "moq": "न्यूनतम ऑर्डर (MOQ)",
+    "leadTime": "समय",
+    "pieces": "{count} पीस",
+    "days": "{count} दिन"
+  }
+}

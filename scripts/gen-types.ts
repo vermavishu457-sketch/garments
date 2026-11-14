@@ -1,0 +1,251 @@
+/**
+ * npm run db:types
+ * Generates types/database.ts (same shape as `supabase gen types typescript`)
+ * by applying the migrations to an in-memory Postgres and introspecting it.
+ * No Docker or Supabase project required, so types can never drift from SQL.
+ *
+ * Once a Supabase project is linked you can also use `npm run db:types:remote`.
+ */
+import { writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { createLocalDb } from './lib/local-db';
+
+type Column = {
+  table_name: string;
+  column_name: string;
+  is_nullable: 'YES' | 'NO';
+  udt_name: string;
+  data_type: string;
+  column_default: string | null;
+  is_generated: 'ALWAYS' | 'NEVER';
+  is_identity: 'YES' | 'NO';
+};
+
+const SCALARS: Record<string, string> = {
+  uuid: 'string',
+  text: 'string',
+  varchar: 'string',
+  bpchar: 'string',
+  citext: 'string',
+  date: 'string',
+  timestamptz: 'string',
+  timestamp: 'string',
+  time: 'string',
+  timetz: 'string',
+  inet: 'string',
+  int2: 'number',
+  int4: 'number',
+  int8: 'number',
+  float4: 'number',
+  float8: 'number',
+  numeric: 'number',
+  bool: 'boolean',
+  json: 'Json',
+  jsonb: 'Json',
+  tsvector: 'unknown',
+  void: 'undefined',
+};
+
+function tsType(udt: string, enums: Set<string>, tables: Set<string>): string {
+  if (udt.startsWith('_')) return `${tsType(udt.slice(1), enums, tables)}[]`;
+  if (enums.has(udt)) return `Database["public"]["Enums"]["${udt}"]`;
+  if (tables.has(udt)) return `Database["public"]["Tables"]["${udt}"]["Row"]`;
+  return SCALARS[udt] ?? 'unknown';
+}
+
+async function main() {
+  const db = await createLocalDb();
+
+  const enumRows = await db.query<{ typname: string; labels: string[] }>(`
+    select t.typname, array_agg(e.enumlabel order by e.enumsortorder) as labels
+    from pg_type t
+      join pg_enum e on e.enumtypid = t.oid
+      join pg_namespace n on n.oid = t.typnamespace
+    where n.nspname = 'public'
+    group by t.typname
+    order by t.typname
+  `);
+  const enums = new Set(enumRows.rows.map((r) => r.typname));
+
+  const columnRows = await db.query<Column>(`
+    select c.table_name, c.column_name, c.is_nullable, c.udt_name, c.data_type,
+           c.column_default, c.is_generated, c.is_identity
+    from information_schema.columns c
+      join information_schema.tables t
+        on t.table_schema = c.table_schema and t.table_name = c.table_name
+    where c.table_schema = 'public' and t.table_type = 'BASE TABLE'
+    order by c.table_name, c.ordinal_position
+  `);
+  const byTable = new Map<string, Column[]>();
+  for (const col of columnRows.rows) {
+    const list = byTable.get(col.table_name) ?? [];
+    list.push(col);
+    byTable.set(col.table_name, list);
+  }
+  const tables = new Set(byTable.keys());
+
+  const fkRows = await db.query<{
+    table_name: string;
+    constraint_name: string;
+    columns: string[];
+    ref_table: string;
+    ref_columns: string[];
+    is_one_to_one: boolean;
+  }>(`
+    select
+      cl.relname as table_name,
+      con.conname as constraint_name,
+      (select array_agg(a.attname order by k.ord)
+         from unnest(con.conkey) with ordinality k(attnum, ord)
+         join pg_attribute a on a.attrelid = con.conrelid and a.attnum = k.attnum) as columns,
+      rcl.relname as ref_table,
+      (select array_agg(a.attname order by k.ord)
+         from unnest(con.confkey) with ordinality k(attnum, ord)
+         join pg_attribute a on a.attrelid = con.confrelid and a.attnum = k.attnum) as ref_columns,
+      exists (
+        select 1 from pg_index i
+        where i.indrelid = con.conrelid and i.indisunique and i.indpred is null
+          and (select array_agg(x order by x) from unnest(i.indkey::int2[]) x)
+            = (select array_agg(x order by x) from unnest(con.conkey) x)
+      ) as is_one_to_one
+    from pg_constraint con
+      join pg_class cl on cl.oid = con.conrelid
+      join pg_namespace n on n.oid = cl.relnamespace
+      join pg_class rcl on rcl.oid = con.confrelid
+      join pg_namespace rn on rn.oid = rcl.relnamespace
+    where con.contype = 'f' and n.nspname = 'public' and rn.nspname = 'public'
+    order by cl.relname, con.conname
+  `);
+
+  const fnRows = await db.query<{
+    proname: string;
+    arg_names: string[] | null;
+    arg_types: string[] | null;
+    n_defaults: number;
+    ret_type: string;
+    returns_set: boolean;
+  }>(`
+    select p.proname,
+           p.proargnames as arg_names,
+           (select array_agg(t.typname order by a.ord)
+              from unnest(p.proargtypes::oid[]) with ordinality a(oid, ord)
+              join pg_type t on t.oid = a.oid) as arg_types,
+           p.pronargdefaults as n_defaults,
+           rt.typname as ret_type,
+           p.proretset as returns_set
+    from pg_proc p
+      join pg_namespace n on n.oid = p.pronamespace
+      join pg_type rt on rt.oid = p.prorettype
+    where n.nspname = 'public' and rt.typname <> 'trigger' and p.prokind = 'f'
+    order by p.proname
+  `);
+
+  const out: string[] = [];
+  out.push(
+    '/* eslint-disable */',
+    '// AUTO-GENERATED by `npm run db:types` from supabase/migrations. Do not edit by hand.',
+    '',
+    'export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];',
+    '',
+    'export type Database = {',
+    '  public: {',
+    '    Tables: {',
+  );
+
+  for (const [table, cols] of byTable) {
+    out.push(`      ${table}: {`);
+    out.push('        Row: {');
+    for (const c of cols) {
+      const t = tsType(c.udt_name, enums, tables);
+      out.push(`          ${c.column_name}: ${t}${c.is_nullable === 'YES' ? ' | null' : ''};`);
+    }
+    out.push('        };');
+    for (const kind of ['Insert', 'Update'] as const) {
+      out.push(`        ${kind}: {`);
+      for (const c of cols) {
+        if (c.is_generated === 'ALWAYS') continue;
+        const t = tsType(c.udt_name, enums, tables);
+        const optional =
+          kind === 'Update' ||
+          c.is_nullable === 'YES' ||
+          c.column_default !== null ||
+          c.is_identity === 'YES';
+        out.push(
+          `          ${c.column_name}${optional ? '?' : ''}: ${t}${c.is_nullable === 'YES' ? ' | null' : ''};`,
+        );
+      }
+      out.push('        };');
+    }
+    const fks = fkRows.rows.filter((f) => f.table_name === table);
+    if (fks.length === 0) {
+      out.push('        Relationships: [];');
+    } else {
+      out.push('        Relationships: [');
+      for (const fk of fks) {
+        out.push(
+          '          {',
+          `            foreignKeyName: "${fk.constraint_name}";`,
+          `            columns: [${fk.columns.map((c) => `"${c}"`).join(', ')}];`,
+          `            isOneToOne: ${fk.is_one_to_one};`,
+          `            referencedRelation: "${fk.ref_table}";`,
+          `            referencedColumns: [${fk.ref_columns.map((c) => `"${c}"`).join(', ')}];`,
+          '          },',
+        );
+      }
+      out.push('        ];');
+    }
+    out.push('      };');
+  }
+
+  out.push('    };', '    Views: { [_ in never]: never };', '    Functions: {');
+  for (const fn of fnRows.rows) {
+    const names = fn.arg_names ?? [];
+    const types = fn.arg_types ?? [];
+    const firstOptional = types.length - fn.n_defaults;
+    const args =
+      types.length === 0
+        ? 'Record<PropertyKey, never>'
+        : `{ ${types
+            .map(
+              (t, i) =>
+                `${names[i] ?? `arg${i}`}${i >= firstOptional ? '?' : ''}: ${tsType(t, enums, tables)}`,
+            )
+            .join('; ')} }`;
+    const ret = tsType(fn.ret_type, enums, tables);
+    out.push(`      ${fn.proname}: { Args: ${args}; Returns: ${ret}${fn.returns_set ? '[]' : ''} };`);
+  }
+  out.push('    };', '    Enums: {');
+  for (const e of enumRows.rows) {
+    out.push(`      ${e.typname}: ${e.labels.map((l) => `"${l}"`).join(' | ')};`);
+  }
+  out.push('    };', '    CompositeTypes: { [_ in never]: never };', '  };', '};', '');
+
+  out.push(
+    'type PublicSchema = Database["public"];',
+    '',
+    'export type Tables<T extends keyof PublicSchema["Tables"]> = PublicSchema["Tables"][T]["Row"];',
+    'export type TablesInsert<T extends keyof PublicSchema["Tables"]> = PublicSchema["Tables"][T]["Insert"];',
+    'export type TablesUpdate<T extends keyof PublicSchema["Tables"]> = PublicSchema["Tables"][T]["Update"];',
+    'export type Enums<T extends keyof PublicSchema["Enums"]> = PublicSchema["Enums"][T];',
+    '',
+    'export const Constants = {',
+    '  public: {',
+    '    Enums: {',
+  );
+  for (const e of enumRows.rows) {
+    out.push(`      ${e.typname}: [${e.labels.map((l) => `"${l}"`).join(', ')}],`);
+  }
+  out.push('    },', '  },', '} as const;', '');
+
+  const target = join(process.cwd(), 'types', 'database.ts');
+  writeFileSync(target, out.join('\n'));
+  console.log(
+    `✓ wrote ${target} (${byTable.size} tables, ${enumRows.rows.length} enums, ${fnRows.rows.length} functions)`,
+  );
+  await db.close();
+}
+
+main().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});

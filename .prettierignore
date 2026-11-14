@@ -1,0 +1,10 @@
+.next
+node_modules
+package-lock.json
+types/database.ts
+public
+playwright-report
+test-results
+.lighthouseci
+supabase/.temp
+docs/brief

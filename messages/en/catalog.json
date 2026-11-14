@@ -1,0 +1,16 @@
+{
+  "card": {
+    "view": "View",
+    "demo": "Demo",
+    "madeToOrder": "Made to order",
+    "bulkOnly": "Bulk orders only",
+    "moq": "MOQ {count} pcs"
+  },
+  "table": {
+    "category": "Category",
+    "moq": "Minimum order (MOQ)",
+    "leadTime": "Lead time",
+    "pieces": "{count} pcs",
+    "days": "{count} days"
+  }
+}

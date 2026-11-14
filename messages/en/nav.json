@@ -1,0 +1,32 @@
+{
+  "products": "Products",
+  "allProducts": "All products",
+  "bulkOrder": "Bulk orders",
+  "privateLabel": "Private label",
+  "uniforms": "Uniforms",
+  "factory": "Our factory",
+  "about": "About us",
+  "howToOrder": "How to order",
+  "contact": "Contact",
+  "blog": "Blog",
+  "catalog": "Download catalog",
+  "dealership": "Become a reseller",
+  "shipping": "Shipping & delivery",
+  "returns": "Returns & refunds",
+  "sizeGuide": "Size guide",
+  "fabricGuide": "Fabric guide",
+  "track": "Track order",
+  "terms": "Terms",
+  "privacy": "Privacy",
+  "payments": "Payments",
+  "megaProductsTitle": "What we manufacture",
+  "megaProductsText": "MOQ, fabrics and lead time for every category.",
+  "megaBuyersTitle": "For business buyers",
+  "desc": {
+    "bulkOrder": "MOQ, tier pricing, payment terms and the 10-step process",
+    "privateLabel": "Your label, logo and packaging on our garments",
+    "uniforms": "School, corporate and staff uniforms made to order",
+    "dealership": "Stock and sell our range in your city",
+    "catalog": "PDF catalog with fabrics, GSM and MOQ"
+  }
+}

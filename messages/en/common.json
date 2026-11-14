@@ -1,0 +1,60 @@
+{
+  "brandTagline": "Garment manufacturer",
+  "skipToContent": "Skip to content",
+  "whatsapp": "WhatsApp us",
+  "whatsappPrefill": "Hello {brand}, I would like to enquire about a bulk order.",
+  "call": "Call",
+  "getQuote": "Get quote",
+  "getBulkQuote": "Get a bulk quote",
+  "browseCatalog": "Browse catalog",
+  "learnMore": "Learn more",
+  "close": "Close",
+  "menu": "Menu",
+  "search": "Search",
+  "searchPlaceholder": "Search t-shirts, hoodies, track suits…",
+  "cart": "Cart",
+  "account": "Account",
+  "signIn": "Sign in",
+  "language": "Language",
+  "home": "Home",
+  "loading": "Loading…",
+  "save": "Save",
+  "cancel": "Cancel",
+  "back": "Back",
+  "next": "Next",
+  "submit": "Submit",
+  "required": "Required",
+  "optional": "optional",
+  "error": "Something went wrong. Please try again.",
+  "demo": {
+    "ribbon": "Placeholder content: brand details, photos, prices and statistics are samples. Replace them in the admin panel before launch.",
+    "mode": "Demo mode: Supabase is not connected, so sign-in, cart and orders are switched off."
+  },
+  "footer": {
+    "manufacture": "We manufacture",
+    "company": "Company",
+    "buyers": "For buyers",
+    "contact": "Contact",
+    "gstin": "GSTIN",
+    "rights": "All rights reserved.",
+    "madeIn": "Made in India",
+    "hours": "Working hours"
+  },
+  "consent": {
+    "title": "Cookies",
+    "text": "We use essential cookies to run the site. With your permission we also use analytics cookies to understand what buyers look for.",
+    "accept": "Accept analytics",
+    "decline": "Essential only"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "The page you are looking for has moved or does not exist.",
+    "home": "Back to home",
+    "catalog": "Browse catalog"
+  },
+  "errorPage": {
+    "title": "Something went wrong",
+    "text": "Please try again. If the problem continues, contact us on WhatsApp.",
+    "retry": "Try again"
+  }
+}
