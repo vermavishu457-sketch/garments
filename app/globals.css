@@ -98,6 +98,15 @@
   body {
     @apply bg-background font-sans text-foreground antialiased;
     font-feature-settings: 'ss01', 'cv11';
+    /* Safety net: admin-entered content (wide tables, long URLs) must never make a phone
+       zoom the whole page out. `clip` does not create a scroll container, so sticky still works. */
+    overflow-x: clip;
+  }
+
+  /* Grid items default to `min-width: auto`, which lets one wide child (a table, a long word)
+     stretch its track — and the page — beyond the viewport on phones. */
+  :where(.grid) > * {
+    min-width: 0;
   }
 
   /* Hindi: Devanagari needs more leading and no negative tracking. */

@@ -112,7 +112,9 @@ test.describe('keyboard', () => {
     await expect(drawer.getByRole('button', { name: /close/i })).toBeVisible();
 
     await page.keyboard.press('Tab');
-    expect(await page.evaluate(() => document.activeElement?.closest('[role="dialog"]') !== null)).toBe(true);
+    expect(
+      await page.evaluate(() => document.activeElement?.closest('dialog, [role="dialog"]') !== null),
+    ).toBe(true);
 
     await page.keyboard.press('Escape');
     await expect(drawer).toBeHidden();

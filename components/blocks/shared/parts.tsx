@@ -16,6 +16,7 @@ export function SmartLink({
   href,
   children,
   className,
+  prefetch,
   ...rest
 }: {
   href: string;
@@ -23,6 +24,7 @@ export function SmartLink({
   className?: string;
   'data-cursor'?: string;
   'aria-label'?: string;
+  /** false → do not prefetch (use for long lists of navigation links) */
   prefetch?: boolean;
 }) {
   if (!href) return <span className={className}>{children}</span>;
@@ -40,7 +42,7 @@ export function SmartLink({
     );
   }
   return (
-    <Link href={href} className={className} {...rest}>
+    <Link href={href} className={className} prefetch={prefetch} {...rest}>
       {children}
     </Link>
   );

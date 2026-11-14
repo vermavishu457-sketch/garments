@@ -16,6 +16,11 @@ function hostOf(url: string | undefined): string | null {
   }
 }
 
+// `upgrade-insecure-requests` must only be sent by a real HTTPS deployment: on a local
+// production run (http://localhost) it would rewrite every sub-request to https and break it.
+const servedOverHttps =
+  !isDev && (Boolean(process.env.VERCEL) || (process.env.NEXT_PUBLIC_SITE_URL ?? '').startsWith('https://'));
+
 const supabaseHost = hostOf(process.env.NEXT_PUBLIC_SUPABASE_URL);
 const supabaseOrigin = supabaseHost ? `https://${supabaseHost}` : '';
 const supabaseWs = supabaseHost ? `wss://${supabaseHost}` : '';
@@ -39,7 +44,7 @@ const csp = [
   `form-action 'self'`,
   `base-uri 'self'`,
   `object-src 'none'`,
-  isDev ? '' : 'upgrade-insecure-requests',
+  servedOverHttps ? 'upgrade-insecure-requests' : '',
 ]
   .filter(Boolean)
   .join('; ')

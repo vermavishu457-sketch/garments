@@ -422,7 +422,12 @@ export async function startEngine(): Promise<MotionEngine> {
     scan,
     routeChanged() {
       reset();
-      lenis.scrollTo(0, { immediate: true, force: true });
+      // A link such as /bulk-order#quote must land on its target, not at the top.
+      const hashTarget = () => {
+        const id = decodeURIComponent(window.location.hash.slice(1));
+        return id ? document.getElementById(id) : null;
+      };
+      if (!hashTarget()) lenis.scrollTo(0, { immediate: true, force: true });
       const main = document.getElementById('main');
       // Page transition (< 300 ms). Only on client-side navigations, never on first load.
       if (main) {
@@ -432,7 +437,14 @@ export async function startEngine(): Promise<MotionEngine> {
           { opacity: 1, y: 0, duration: 0.28, ease: 'power2.out', clearProps: 'opacity,transform' },
         );
       }
-      requestAnimationFrame(() => requestAnimationFrame(scan));
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+          scan();
+          // after the scan, because pinned sections above the target change the page height
+          const target = hashTarget();
+          if (target) lenis.scrollTo(target, { immediate: true, force: true, offset: -headerHeight() });
+        }),
+      );
     },
     destroy() {
       observer.disconnect();

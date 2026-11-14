@@ -33,6 +33,9 @@ export async function ProductCard({
         href={product.href}
         className="relative block aspect-[4/5] overflow-hidden rounded-lg bg-paper-200"
         data-cursor={t('card.view')}
+
+        tabIndex={-1}
+        aria-hidden="true"
       >
         <SiteImage
           image={product.image}
@@ -57,7 +60,7 @@ export async function ProductCard({
           {product.categoryName}
         </p>
         <h3 className="font-sans text-[0.9375rem] font-semibold leading-snug tracking-normal">
-          <Link href={product.href} className="after:absolute after:inset-0 hover:text-brand-strong">
+          <Link href={product.href} className="hover:text-brand-strong">
             {product.name}
           </Link>
         </h3>
