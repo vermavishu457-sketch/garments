@@ -77,6 +77,9 @@ const NO_GRANT_FOR_ANON = [
   'webhook_events',
   'rate_limits',
   'email_suppressions',
+  // Accounts books (/admin/tally): authenticated reads need the 'accounts' permission (RLS);
+  // writes only through tally_push(). See tests/rls/tally*.test.ts.
+  'tally_records',
 ];
 
 const OTHER_PUBLIC = ['collection_products', 'site_settings', 'translations'];

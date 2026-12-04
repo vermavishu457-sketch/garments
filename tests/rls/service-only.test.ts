@@ -136,7 +136,7 @@ describe('service-only functions (RPC)', () => {
     }
   });
 
-  it('exactly six helper functions are callable by API roles', async () => {
+  it('exactly seven helper functions are callable by API roles', async () => {
     const rows = await truth<{ name: string; anon: boolean; authenticated: boolean }>(
       db,
       `select p.proname as name,
@@ -157,6 +157,9 @@ describe('service-only functions (RPC)', () => {
       'is_approved_b2b',
       'is_staff',
       'search_products',
+      // Accounts books sync (/admin/tally): authenticated only, checks has_permission('accounts')
+      // itself (tests/rls/tally.test.ts covers the refusal for everyone else).
+      'tally_push',
     ]);
     // every other function is locked for both roles
     for (const row of rows) {
