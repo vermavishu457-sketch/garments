@@ -1,0 +1,230 @@
+/* =============================================================================
+   Reports (Day Book, Trial Balance, Balance Sheet, Ledger Vouchers, Stock …).
+   Report frame per TallyPrime (§2.9):
+     2px #C9C9C9 rule under the title strip · caption block (company / period)
+     over the amount columns · 1px rules between header tiers and amount columns
+     · one blank row · data rows at the body pitch · 1px rule over the
+     letter-spaced "G r a n d   T o t a l" and a double rule under it.
+   ============================================================================= */
+
+.t-report {
+  --t-cell-pad: max(4px, calc(var(--t-u) * 6));
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  background: var(--t-body-bg);
+  font-size: var(--t-fs);
+  line-height: var(--t-row);
+}
+
+/* Company name + period block (ReportCaption) */
+.t-report-caption {
+  padding: calc(var(--t-u) * 3) var(--t-cell-pad) calc(var(--t-u) * 2);
+  text-align: right;
+  line-height: calc(var(--t-row) * 0.92);
+}
+.t-report-head .t-report-caption {
+  text-align: center;
+}
+.t-report-caption-company {
+  font-weight: 700;
+}
+.t-report-caption-sub {
+  font-weight: 700;
+}
+.t-report-caption-sub,
+.t-report-caption-period {
+  font-size: var(--t-fs);
+}
+
+.t-report-head,
+.t-report-row,
+.t-report-foot {
+  display: grid;
+  align-items: start;
+}
+.t-report-head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  border-top: 2px solid var(--t-divider);
+  border-bottom: 1px solid var(--t-divider);
+  background: var(--t-body-bg);
+  font-weight: 700;
+}
+.t-report-head.has-caption {
+  grid-template-rows: auto auto;
+  font-weight: 400;
+}
+.t-report-head-caption {
+  border-left: 1px solid var(--t-divider);
+  border-bottom: 1px solid var(--t-divider);
+}
+.t-report-th {
+  min-width: 0;
+  padding: calc(var(--t-u) * 2) var(--t-cell-pad);
+  line-height: calc(var(--t-row) * 0.92);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.t-report-th + .t-report-th {
+  border-left: 1px solid transparent;
+}
+.t-report-th.is-under-caption {
+  border-left: 1px solid var(--t-divider);
+}
+.t-report-head.has-caption .t-report-th.is-first {
+  align-self: center;
+  padding-left: calc(var(--t-u) * 26);
+  font-weight: 700;
+}
+.t-report-th-sub {
+  font-weight: 400;
+  font-size: var(--t-fs);
+}
+.t-report-head.has-caption .t-report-th-sub {
+  font-style: normal;
+}
+
+/* data */
+.t-report-body {
+  flex: 1;
+  padding-top: var(--t-row);
+}
+.t-report-row {
+  min-height: var(--t-row);
+  line-height: var(--t-row);
+}
+.t-report-row.is-link,
+.t-report-row[aria-selected] {
+  cursor: pointer;
+}
+.t-report.is-striped .t-report-row:nth-child(even),
+.t-report.t-stripe .t-report-row:nth-child(even) {
+  background: var(--t-stripe);
+}
+.t-report-row.is-marked {
+  background: var(--t-row-active);
+}
+.t-report-row.is-active,
+.t-report.is-striped .t-report-row.is-active {
+  background: var(--t-sel);
+  color: #000;
+}
+.t-report-row.is-bold {
+  font-weight: 700;
+}
+.t-report-row.is-italic {
+  font-style: italic;
+}
+.t-report-row.has-rule > .t-report-td:not(:first-child) {
+  border-top: 1px solid var(--t-divider);
+}
+.t-report-row.has-rule > .t-report-td:first-child {
+  border-top: 1px solid transparent;
+}
+.t-report-td {
+  min-width: 0;
+  padding: 0 var(--t-cell-pad);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.t-report-td + .t-report-td {
+  border-left: 1px solid transparent;
+}
+.t-align-right {
+  text-align: right;
+}
+.t-align-center {
+  text-align: center;
+}
+
+/* Grand Total */
+.t-report-foot {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  border-top: 1px solid var(--t-divider);
+  border-bottom: 3px double var(--t-divider);
+  background: var(--t-body-bg);
+  font-weight: 700;
+  line-height: var(--t-row);
+}
+.t-report-foot > .t-report-td.is-first {
+  padding-left: calc(var(--t-u) * 26);
+  letter-spacing: 0.35em;
+}
+.t-report-empty {
+  padding: 0 var(--t-cell-pad);
+  color: var(--t-muted);
+  font-style: italic;
+}
+
+/* Report heading block above the columns ("Day Book … For 30-Jan-24") */
+.t-report-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: calc(var(--t-u) * 6) var(--t-cell-pad) calc(var(--t-u) * 14);
+  font-weight: 700;
+  font-size: calc(var(--t-fs) * 1.05);
+}
+
+/* Inventory / GST tables (screens/reports-inventory VTable) on the same frame:
+   letter-spaced captions inset like "P a r t i c u l a r s" above, and no body
+   rules when there is a single column group (Stock Summary "Closing Balance"). */
+.t-inv-report .t-inv-spaced {
+  display: inline-block;
+  padding-left: calc(var(--t-u) * 20);
+}
+.t-inv-single .t-report-row > .t-report-td,
+.t-inv-single .t-report-foot > .t-report-td {
+  border-left-color: transparent !important;
+}
+
+/* "13 ▼" continuation counter */
+.t-report-more {
+  position: sticky;
+  bottom: var(--t-row);
+  align-self: flex-end;
+  padding-right: calc(var(--t-u) * 6);
+  color: #8c8c8c;
+  font-weight: 700;
+}
+.t-report-more::after {
+  content: ' ▼';
+}
+
+/* small helpers report screens may use */
+.t-amount-cr,
+.t-amount-neg {
+  color: inherit;
+}
+.t-sub-total {
+  border-top: 1px solid var(--t-divider);
+}
+.t-letter {
+  letter-spacing: 0.35em;
+  font-weight: 700;
+}
+
+@media (max-width: 760px) {
+  .t-report-head.has-caption .t-report-th.is-first {
+    padding-left: var(--t-cell-pad);
+  }
+  .t-report .t-spaced,
+  .t-report-foot > .t-report-td.is-first {
+    letter-spacing: 0.12em;
+  }
+}
+
+@media print {
+  .t-report-row.is-active {
+    background: none;
+  }
+  .t-report-head,
+  .t-report-foot {
+    position: static;
+  }
+}

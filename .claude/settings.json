@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "ask": [
+      "Read(**/node_modules/**)",
+      "Read(**/.next/**)",
+      "Read(/out/**)",
+      "Read(/build/**)",
+      "Read(/coverage/**)",
+      "Read(/playwright-report/**)",
+      "Read(/.lighthouseci/**)",
+      "Read(/tests/e2e/tally/harness/dist/**)",
+      "Read(**/package-lock.json)",
+      "Read(**/*.tsbuildinfo)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard-vendor-reads.mjs\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

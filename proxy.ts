@@ -11,6 +11,7 @@ import { createServerClient } from '@supabase/ssr';
 import createIntlMiddleware from 'next-intl/middleware';
 import { NextResponse, type NextRequest } from 'next/server';
 import { localePath, routing, splitLocale } from '@/lib/i18n/routing';
+import { TALLY_PATH, TALLY_PUBLIC } from '@/lib/tally/access';
 import type { Database } from '@/types/database';
 
 const handleI18n = createIntlMiddleware(routing);
@@ -68,15 +69,20 @@ export async function proxy(request: NextRequest) {
   const response = handleI18n(request);
 
   const isAccount = path === '/account' || path.startsWith('/account/');
-  const isAdmin = path === '/admin' || path.startsWith('/admin/');
+  // /admin/tally is PUBLIC FOR NOW (lib/tally/access.ts → TALLY_PUBLIC): anonymous visitors
+  // only get the browser-local books; cloud data stays behind RLS. The page itself decides
+  // cloud vs local mode from the session. It still gets the session refresh below (the page's
+  // Server Component cannot write refreshed auth cookies); only the login / role gate is skipped.
+  const isTally = TALLY_PUBLIC && (path === TALLY_PATH || path.startsWith(`${TALLY_PATH}/`));
+  const isAdmin = !isTally && (path === '/admin' || path.startsWith('/admin/'));
   const isAuthPage = AUTH_PAGES.some((p) => path === p || path.startsWith(`${p}/`));
-  if (!isAccount && !isAdmin && !isAuthPage) return response;
+  if (!isAccount && !isAdmin && !isAuthPage && !isTally) return response;
 
   const loginUrl = `${localePath(locale, '/login')}?next=${encodeURIComponent(pathname + search)}`;
 
   if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
     // Demo mode: there is no auth backend yet.
-    return isAuthPage ? response : redirectWithCookies(request, response, loginUrl);
+    return isAuthPage || isTally ? response : redirectWithCookies(request, response, loginUrl);
   }
 
   const supabase = createServerClient<Database>(SUPABASE_URL, SUPABASE_ANON_KEY, {
@@ -97,6 +103,9 @@ export async function proxy(request: NextRequest) {
   const {
     data: { user },
   } = await supabase.auth.getUser();
+
+  // Public tally: session refreshed (cookies on `response`), no gate.
+  if (isTally) return response;
 
   if (!user) {
     return isAuthPage ? response : redirectWithCookies(request, response, loginUrl);

@@ -60,5 +60,7 @@ export default defineConfig([
     'test-results/**',
     '.lighthouseci/**',
     'public/**',
+    // esbuild bundle of the /admin/tally e2e harness (generated, gitignored)
+    'tests/e2e/tally/harness/dist/**',
   ]),
 ]);

@@ -1,0 +1,204 @@
+/* =============================================================================
+   Tally forms (master creation/alteration, company, dialogs) — §6.1 / §1.3.
+     Label (regular)   :  Value (bold)
+   The colon sits in its own column; the field being edited is the amber box
+   (#FEE8AF, 1px #0888C8 border, bold text); other values print bold on the
+   form background.
+   ============================================================================= */
+
+.t-form {
+  --t-label-w: max(150px, calc(var(--t-u) * 280));
+  padding: calc(var(--t-u) * 14) calc(var(--t-u) * 6) calc(var(--t-u) * 24);
+  font-size: var(--t-fs);
+  line-height: var(--t-row);
+}
+.t-form-title {
+  margin: 0 0 calc(var(--t-u) * 10);
+  font-weight: 700;
+  text-align: center;
+}
+.t-form-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0 calc(var(--t-u) * 40);
+}
+.t-form-col {
+  min-width: 0;
+}
+.t-form-col + .t-form-col {
+  border-left: 1px solid var(--t-divider);
+  padding-left: calc(var(--t-u) * 20);
+}
+.t-form-section {
+  margin-top: var(--t-row);
+}
+.t-form-section:first-child {
+  margin-top: 0;
+}
+.t-form-section-title {
+  font-weight: 700;
+  margin-bottom: 0;
+  line-height: var(--t-row);
+}
+/* a rule across the form, like the lines between Company Creation blocks */
+.t-form-rule,
+.t-form hr {
+  height: 0;
+  margin: calc(var(--t-row) * 0.5) 0;
+  border: 0;
+  border-top: 1px solid var(--t-divider);
+}
+
+.t-row {
+  display: flex;
+  align-items: flex-start;
+  min-height: var(--t-row);
+  line-height: var(--t-row);
+}
+.t-label {
+  flex: 0 0 var(--t-label-w, 200px);
+  width: var(--t-label-w, 200px);
+  padding-left: 1px;
+  color: #000;
+  font-weight: 400;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.t-colon {
+  flex: none;
+  width: max(12px, calc(var(--t-u) * 16));
+  text-align: left;
+  color: #000;
+}
+.t-value {
+  flex: 1;
+  min-width: 0;
+  font-weight: 700;
+}
+
+.t-input,
+.tally-root input.t-input,
+.tally-root textarea.t-input {
+  display: inline-block;
+  width: 100%;
+  max-width: 100%;
+  height: calc(var(--t-row) + 2px);
+  margin: -1px 0;
+  padding: 0 calc(var(--t-u) * 4);
+  border: 1px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: #000;
+  font: inherit;
+  font-weight: 700;
+  line-height: var(--t-row);
+  outline: none;
+  box-shadow: none;
+}
+.tally-root textarea.t-input {
+  height: auto;
+  resize: none;
+}
+.t-input:focus,
+.tally-root input.t-input:focus,
+.tally-root textarea.t-input:focus {
+  background: var(--t-field-bg);
+  border-color: var(--t-field-border);
+  color: #000;
+}
+.t-input:disabled {
+  color: var(--t-btn-off);
+  -webkit-text-fill-color: var(--t-btn-off);
+}
+.t-input::placeholder {
+  color: #9a9a9a;
+  font-weight: 400;
+  font-style: italic;
+}
+.t-input::selection {
+  background: #8fc3ec;
+  color: #000;
+}
+.t-amount,
+.t-number {
+  text-align: right;
+}
+/* Fixed-width boxes (not the whole column). The input.* selectors have the same
+   specificity as `.tally-root input.t-input` above and come later, so they win;
+   screen CSS with more specific rules (e.g. `.t-mform .t-row .t-amount`) still
+   overrides them. */
+.t-row .t-amount,
+.t-row .t-number,
+.t-row .t-date,
+.t-row input.t-amount,
+.t-row input.t-number,
+.t-row input.t-date {
+  width: max(120px, calc(var(--t-u) * 180));
+}
+.t-row .t-yesno,
+.t-row input.t-yesno {
+  width: max(70px, calc(var(--t-u) * 108));
+}
+.t-yesno {
+  cursor: pointer;
+}
+.t-select-wrap {
+  display: block;
+  position: static;
+}
+.t-multiline {
+  display: flex;
+  flex-direction: column;
+}
+.t-multiline .t-input {
+  margin: 0;
+}
+.t-number-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+}
+.t-suffix {
+  color: #000;
+  font-weight: 400;
+  white-space: nowrap;
+}
+/* italic grey helper lines ("Current balance", notes) */
+.t-form .t-muted,
+.t-row.is-muted .t-label,
+.t-row.is-muted .t-value {
+  color: var(--t-muted);
+  font-style: italic;
+  font-weight: 400;
+}
+.t-row.is-disabled .t-label,
+.t-row.is-disabled .t-value,
+.t-row.is-disabled .t-colon {
+  color: var(--t-btn-off);
+}
+
+.t-dialog .t-form {
+  --t-label-w: auto;
+  padding: 0;
+}
+.t-dialog .t-label {
+  flex-basis: auto;
+  min-width: 4em;
+  padding-right: 6px;
+}
+
+@media (max-width: 760px) {
+  .t-form {
+    --t-label-w: 42%;
+    padding: 10px 8px 20px;
+  }
+  .t-form-cols {
+    grid-template-columns: 1fr;
+  }
+  .t-form-col + .t-form-col {
+    border-left: 0;
+    padding-left: 0;
+  }
+}

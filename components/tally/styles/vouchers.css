@@ -1,0 +1,816 @@
+/* =============================================================================
+   Voucher entry screens (owned by the vouchers agents).
+   ============================================================================= */
+
+/* --- accounting vouchers --- */
+/* Accounting Voucher Creation / Alteration (owned by the voucher-entry agent;
+   components/tally/screens/vouchers/AccountingVoucher.tsx + accounting/*). Everything is under .t-vch. */
+.t-vch {
+  --vch-bg: #ffffff;
+  --vch-badge: #2a67b1;
+  --vch-rule: var(--t-divider, #c9c9c9);
+  --vch-muted: var(--t-muted, #696969);
+  --vch-num: max(110px, calc(var(--t-u, 1px) * 190));
+  --vch-lbl: max(120px, calc(var(--t-u, 1px) * 165));
+  height: 100%;
+  background: var(--vch-bg);
+  color: #000;
+}
+.t-vch--sales,
+.t-vch--delivery-note {
+  --vch-bg: #f3ffe9;
+}
+.t-vch--payment {
+  --vch-bg: #fffaf4;
+}
+.t-vch--receipt {
+  --vch-bg: #f4fbff;
+}
+.t-vch--contra {
+  --vch-bg: #fdfcf0;
+}
+.t-vch--journal,
+.t-vch--reversing-journal {
+  --vch-bg: #faf7fe;
+}
+.t-vch--purchase {
+  --vch-bg: #fff7f4;
+}
+.t-vch--credit-note {
+  --vch-bg: #f2fcfb;
+}
+.t-vch--debit-note {
+  --vch-bg: #fdf6fb;
+}
+.t-vch--memorandum {
+  --vch-bg: #f7f7f7;
+}
+
+.t-form.t-vch-form,
+.t-screen:has(.t-list) .t-form.t-vch-form {
+  height: 100%;
+  padding: 0;
+}
+.t-vch-body {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  --vcols: minmax(0, 1fr) var(--vch-num);
+}
+.t-vch-body.t-vg-double {
+  --vcols: max(26px, calc(var(--t-u, 1px) * 34)) minmax(0, 1fr) var(--vch-num) var(--vch-num);
+}
+.t-vch-body.t-vg-item {
+  --vcols: minmax(0, 1fr) max(80px, calc(var(--t-u, 1px) * 130)) max(90px, calc(var(--t-u, 1px) * 140))
+    max(34px, calc(var(--t-u, 1px) * 50)) var(--vch-num);
+}
+.t-vch-body.t-vg-item.t-vg-godown {
+  --vcols: minmax(0, 1fr) max(100px, calc(var(--t-u, 1px) * 170)) max(80px, calc(var(--t-u, 1px) * 130))
+    max(90px, calc(var(--t-u, 1px) * 140)) max(34px, calc(var(--t-u, 1px) * 50)) var(--vch-num);
+}
+.t-vch-body.t-vg-inv {
+  --vcols: minmax(0, 1fr) max(90px, calc(var(--t-u, 1px) * 140)) max(34px, calc(var(--t-u, 1px) * 50))
+    var(--vch-num);
+}
+
+/* header: [Sales] No. 1 … date */
+.t-vch-head {
+  flex: none;
+  display: flex;
+  align-items: flex-start;
+  gap: 0 var(--t-pad, 8px);
+  padding: 2px 0 0;
+  min-height: calc(var(--t-row, 19px) * 2.2);
+}
+.t-vch-type {
+  flex: none;
+  width: max(96px, 10%);
+  height: var(--t-row, 19px);
+  line-height: var(--t-row, 19px);
+  background: var(--vch-badge);
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.t-vch-no {
+  display: inline-flex;
+  align-items: center;
+  gap: 0 calc(var(--t-pad, 8px) * 2);
+  height: var(--t-row, 19px);
+}
+.t-vch-no-input {
+  width: max(90px, calc(var(--t-u, 1px) * 160));
+}
+.t-vch-flags {
+  display: inline-flex;
+  gap: 6px;
+  height: var(--t-row, 19px);
+  align-items: center;
+}
+.t-vch-flag {
+  padding: 0 6px;
+  border: 1px solid var(--vch-badge);
+  color: var(--vch-badge);
+  font-style: italic;
+  line-height: 1.3;
+}
+.t-vch-flag.is-cancelled {
+  border-color: var(--t-negative, #e00000);
+  color: var(--t-negative, #e00000);
+}
+.t-vch-ref {
+  display: inline-flex;
+  align-items: center;
+  gap: 0 4px;
+  margin-left: auto;
+  height: var(--t-row, 19px);
+  white-space: nowrap;
+}
+.t-vch-ref-no {
+  width: max(90px, calc(var(--t-u, 1px) * 170));
+}
+.t-vch-ref-date {
+  width: max(80px, calc(var(--t-u, 1px) * 120));
+}
+.t-vch-head .t-vch-date {
+  margin-left: auto;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding: 0 2px;
+  line-height: var(--t-row, 19px);
+  cursor: pointer;
+  text-align: right;
+}
+.t-vch-head .t-vch-ref + .t-vch-date {
+  margin-left: var(--t-pad, 8px);
+}
+.t-vch-date span {
+  font-weight: 400;
+}
+.t-vch-cancelled {
+  flex: none;
+  padding: 0 4px;
+  color: var(--t-negative, #e00000);
+  font-style: italic;
+  font-weight: 700;
+}
+
+/* party / account block */
+.t-vch-top {
+  flex: none;
+  padding: 2px 0 2px 4px;
+}
+.t-vch-field {
+  display: flex;
+  align-items: center;
+  min-height: var(--t-row, 19px);
+}
+.t-vch-lbl {
+  flex: none;
+  width: var(--vch-lbl);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.t-vch-colon {
+  flex: none;
+  width: 10px;
+  text-align: center;
+}
+.t-vch-val {
+  flex: 0 1 max(240px, 45%);
+  min-width: 0;
+  font-weight: 700;
+}
+.t-vch-curbal .t-vch-lbl,
+.t-vch-curbal .t-vch-colon {
+  color: var(--vch-muted);
+  font-style: italic;
+  font-size: 0.92em;
+}
+.t-vch-curbal .t-vch-val {
+  color: var(--vch-muted);
+  font-style: italic;
+  padding-left: 3px;
+}
+.t-vch-val.is-negative,
+.t-vch-sub-val.is-negative {
+  color: var(--t-negative, #e00000);
+  font-weight: 700;
+}
+
+/* grid */
+.t-vch-grid {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  border-top: 2px solid var(--vch-rule);
+}
+.t-vch-row {
+  display: grid;
+  grid-template-columns: var(--vcols);
+  align-items: center;
+  column-gap: 4px;
+  min-height: var(--t-row, 19px);
+}
+.t-vch-caps {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--vch-bg);
+  border-bottom: 1px solid var(--vch-rule);
+  font-weight: 700;
+  margin-bottom: calc(var(--t-row, 19px) * 0.5);
+}
+.t-vch-cap {
+  padding: 0 4px;
+  white-space: nowrap;
+}
+.t-vch-cap.is-num {
+  text-align: right;
+}
+.t-vch-cap.is-per {
+  font-weight: 400;
+}
+/* single entry (Payment / Receipt / Contra): "Particulars" sits indented, as in TallyPrime */
+.t-vg-single .t-vch-caps > .t-vch-cap:first-child {
+  padding-left: calc(var(--t-u, 1px) * 40);
+}
+.t-vch-cell {
+  min-width: 0;
+}
+.t-vch-cell.is-num {
+  text-align: right;
+}
+.t-vch-name {
+  grid-column: 1 / 2;
+}
+.t-vg-double .t-vch-name {
+  grid-column: 2 / 3;
+}
+.t-vch-invrow .t-vch-name {
+  grid-column: 1 / -4;
+}
+.t-vch-span {
+  grid-column: 1 / -1;
+}
+.t-vch-per {
+  padding-left: 4px;
+  font-weight: 700;
+}
+.t-vch-rate {
+  padding-right: 4px;
+}
+.t-vch .t-input {
+  height: var(--t-row, 19px);
+  font-weight: 700;
+}
+.t-vch .t-input:focus {
+  background: var(--t-field-bg, #fee8af);
+  outline: 1px solid var(--t-field-border, #0888c8);
+  outline-offset: -1px;
+}
+.t-vch .t-number-wrap {
+  justify-content: flex-end;
+}
+.t-vch .t-suffix {
+  color: #000;
+  font-weight: 700;
+}
+.t-vch-side {
+  text-align: left;
+  cursor: pointer;
+  font-weight: 400 !important;
+}
+.t-vch-row:has(:focus) {
+  background: linear-gradient(var(--t-row-active, #feedc1), var(--t-row-active, #feedc1)) 0 0 / 100%
+    var(--t-row, 19px) no-repeat;
+}
+.t-vch-caps:has(:focus),
+.t-vch-foot:has(:focus) {
+  background: none;
+}
+
+/* lines under a ledger: Cur Bal, bill-wise, cost centres, bank */
+.t-vch-sub,
+.t-vch-alloc,
+.t-vch-linenarr {
+  display: flex;
+  align-items: center;
+  gap: 0 8px;
+  min-height: calc(var(--t-row, 19px) * 0.9);
+  font-size: 0.92em;
+}
+.t-vch-sub {
+  padding-left: calc(var(--t-indent, 18px) * 2);
+  color: var(--vch-muted);
+  font-style: italic;
+}
+.t-vg-double .t-vch-sub {
+  padding-left: calc(var(--t-indent, 18px) * 3);
+}
+.t-vch-sub-val {
+  font-weight: 700;
+}
+.t-vch-alloc {
+  padding-left: calc(var(--t-indent, 18px) * 1.5);
+}
+.t-vg-double .t-vch-alloc {
+  padding-left: calc(var(--t-indent, 18px) * 2.5);
+}
+.t-vch-alloc-type {
+  min-width: 70px;
+}
+.t-vch-alloc-name {
+  min-width: 120px;
+}
+.t-vch-alloc-amt {
+  min-width: 120px;
+  text-align: right;
+  font-weight: 700;
+}
+.t-vch-linenarr {
+  padding-left: calc(var(--t-indent, 18px) * 1.5);
+  font-style: italic;
+}
+.t-vch-linenarr .t-input {
+  flex: 0 1 60%;
+  font-style: normal;
+}
+.t-vch-subtotal {
+  border-top: 0;
+}
+.t-vch-subtotal-amt {
+  grid-column: -2 / -1;
+  text-align: right;
+  border-top: 1px solid #000;
+  font-weight: 700;
+  padding: 0 3px;
+}
+.t-vch-inv {
+  margin-top: calc(var(--t-row, 19px) * 0.3);
+}
+.t-vch-kept {
+  margin-top: calc(var(--t-row, 19px) * 0.5);
+}
+.t-vch-kept-title {
+  padding-left: 4px;
+  color: var(--vch-muted);
+  font-style: italic;
+}
+
+/* footer: Narration + totals (pinned to the bottom) */
+.t-vch-foot {
+  flex: none;
+  align-items: start;
+  padding: 2px 0 3px;
+}
+.t-vch-narr {
+  grid-column: 1 / -2;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding-left: 4px;
+}
+.t-vg-double .t-vch-narr {
+  grid-column: 1 / -3;
+}
+.t-vg-item .t-vch-narr {
+  grid-column: 1 / -5;
+}
+.t-vg-inv .t-vch-narr {
+  grid-column: 1 / -4;
+}
+.t-vch-narr .t-vch-narr-input {
+  width: min(100%, max(320px, 50%));
+  height: var(--t-row, 19px);
+  resize: none;
+  font-weight: 400 !important;
+  line-height: calc(var(--t-row, 19px) - 2px);
+  overflow: hidden;
+}
+.t-vch-narr .t-vch-narr-input:focus {
+  height: calc(var(--t-row, 19px) * 3);
+  overflow: auto;
+}
+/* TallyPrime: the narration box is about half the screen wide (forms.css makes textareas 100%) */
+.tally-root .t-vch-narr textarea.t-vch-narr-input {
+  width: min(100%, max(320px, calc(var(--t-u, 1px) * 860)));
+}
+.t-vch-total {
+  padding: 0 3px;
+  text-align: right;
+  border-top: 1px solid #000;
+  border-bottom: 3px double #000;
+  font-weight: 700;
+  min-height: var(--t-row, 19px);
+  white-space: nowrap;
+}
+.t-vg-single .t-vch-foot .t-vch-total,
+.t-vg-inv .t-vch-foot .t-vch-total {
+  grid-column: -2 / -1;
+}
+.t-vch-foot .t-vch-total.t-vch-total-qty {
+  grid-column: -5 / -4;
+}
+.t-vch-total-gap {
+  grid-column: -4 / -2;
+}
+.t-vch-diff {
+  flex: none;
+  padding: 0 4px 2px;
+  text-align: right;
+  color: var(--t-negative, #e00000);
+  font-style: italic;
+}
+
+/* "List of Voucher Types" / "Change Mode" box and Tax Analysis */
+.t-vch-pick {
+  display: flex;
+  flex-direction: column;
+  width: min(92vw, max(260px, calc(var(--t-u, 1px) * 441)));
+  max-height: 70vh;
+  background: var(--t-panel, #e2f1fc);
+  border: 1px solid var(--t-popup-border, #696969);
+}
+.t-vch-pick-title {
+  justify-content: space-between;
+  position: relative;
+}
+.t-vch-pick-title .t-close-x {
+  color: #fff;
+}
+.t-vch-pick-query {
+  padding: 2px var(--t-pad, 8px);
+  background: var(--t-field-bg, #fee8af);
+  font-weight: 700;
+}
+.t-vch-taxan-pos {
+  margin: 4px 0 6px;
+}
+.t-vch-taxan-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.t-vch-taxan-table th,
+.t-vch-taxan-table td {
+  padding: 1px 6px;
+  border-bottom: 1px solid var(--vch-rule, #c9c9c9);
+  text-align: right;
+  white-space: nowrap;
+}
+.t-vch-taxan-table th:first-child,
+.t-vch-taxan-table td:first-child {
+  text-align: left;
+}
+.t-vch-taxan-table tfoot td {
+  font-weight: 700;
+  border-top: 1px solid #000;
+}
+
+@media (max-width: 760px) {
+  .t-vch-head {
+    flex-wrap: wrap;
+  }
+  .t-vch-ref {
+    margin-left: 0;
+    order: 3;
+    width: 100%;
+  }
+  .t-vch-body {
+    --vch-num: 96px;
+    --vch-lbl: 110px;
+  }
+  /* Item invoices: the fixed columns (Godown, Qty, Rate, per, Amount) leave Name of Item no
+     room on a phone, so the grid scrolls sideways instead of overlapping the captions. */
+  .t-vch-body.t-vg-item .t-vch-grid {
+    overflow-x: auto;
+  }
+  .t-vch-body.t-vg-item .t-vch-grid > * {
+    min-width: 480px;
+  }
+  .t-vch-body.t-vg-item.t-vg-godown .t-vch-grid > * {
+    min-width: 580px;
+  }
+  /* The List of … panel takes the lower part of the work area instead of most of its width,
+     so the field being typed in (party, ledger, item lines) stays visible above it. */
+  .t-main:has(> .t-screen:not([hidden]) :is(.t-vch, .t-ivch)) > .t-side-slot {
+    top: auto;
+    left: 0;
+    width: auto;
+    height: 45%;
+  }
+}
+
+/* --- inventory vouchers --- */
+/* Inventory Voucher Creation / Alteration (owned by the inventory-vouchers agent;
+   components/tally/screens/vouchers/InventoryVoucher.tsx + inventory/*). Everything is under .t-ivch.
+   Sizes follow the window-scaled tokens of base.css (--t-u, --t-row, --t-pad). */
+.t-form.t-ivch,
+.t-screen:has(.t-list) .t-form.t-ivch {
+  /* the List of … panel overlays the right side (TallyPrime); no reflow */
+  height: 100%;
+  padding: 0;
+}
+.t-ivch-body {
+  --ivch-bg: #ffffff;
+  --ivch-badge: #2a67b1;
+  --ivch-rule: var(--t-divider, #c9c9c9);
+  --ivch-muted: var(--t-muted, #696969);
+  --ivch-row: var(--t-row, 19px);
+  --ivch-num: max(96px, calc(var(--t-u, 1px) * 170));
+  --ivch-cols: minmax(0, 1fr) max(80px, calc(var(--t-u, 1px) * 140)) max(80px, calc(var(--t-u, 1px) * 130))
+    max(34px, calc(var(--t-u, 1px) * 50)) var(--ivch-num);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  background: var(--ivch-bg);
+  color: #000;
+}
+.t-ivch-body[data-base='stock-journal'],
+.t-ivch-body[data-base='manufacturing-journal'] {
+  --ivch-bg: #f3f7fd;
+}
+.t-ivch-body[data-base='physical-stock'] {
+  --ivch-bg: #fcf9ef;
+}
+.t-ivch-body[data-base='delivery-note'] {
+  --ivch-bg: #f3ffe9;
+}
+.t-ivch-body[data-base='receipt-note'] {
+  --ivch-bg: #fff7f4;
+}
+.t-ivch-body[data-base='rejections-in'],
+.t-ivch-body[data-base='rejections-out'] {
+  --ivch-bg: #fff4f4;
+}
+.t-ivch-body[data-base='material-in'],
+.t-ivch-body[data-base='material-out'],
+.t-ivch-body[data-base='job-work-in-order'],
+.t-ivch-body[data-base='job-work-out-order'] {
+  --ivch-bg: #faf7fe;
+}
+.t-ivch-body[data-base='sales-order'] {
+  --ivch-bg: #effbf5;
+}
+.t-ivch-body[data-base='purchase-order'] {
+  --ivch-bg: #fff8ec;
+}
+
+/* header: [Stock Journal] No. 1 … date / weekday */
+.t-ivch-head {
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0 var(--t-pad, 8px);
+  min-height: calc(var(--ivch-row) * 2.2);
+  padding: 2px 0 0;
+}
+.t-ivch-head-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 0;
+  min-width: 0;
+}
+.t-ivch-type {
+  flex: none;
+  /* TallyPrime's badge is ~10% of the screen; it grows so "Stock Journal" / "Manufacturing Journal" show in full */
+  min-width: max(130px, calc(var(--t-u, 1px) * 172));
+  max-width: 60vw;
+  height: var(--ivch-row);
+  line-height: var(--ivch-row);
+  padding: 0 6px;
+  background: var(--ivch-badge);
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.t-ivch-no-label {
+  margin-left: 6px;
+}
+.t-ivch-no {
+  margin-left: calc(var(--t-pad, 8px) * 3);
+  font-weight: 700;
+}
+.t-ivch-no-input {
+  display: inline-block;
+  width: max(90px, calc(var(--t-u, 1px) * 160));
+  margin-left: calc(var(--t-pad, 8px) * 2);
+}
+.t-ivch-flag {
+  margin-left: calc(var(--t-pad, 8px) * 2);
+  padding: 0 6px;
+  border: 1px solid var(--ivch-badge);
+  color: var(--ivch-badge);
+  font-style: italic;
+  line-height: 1.3;
+}
+.t-ivch-flag.is-cancelled {
+  border-color: var(--t-negative, #e00000);
+  color: var(--t-negative, #e00000);
+}
+.t-ivch-flag.is-muted {
+  border-color: var(--ivch-rule);
+  color: var(--ivch-muted);
+}
+.t-ivch-date {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex: none;
+  padding-right: var(--t-pad, 8px);
+  line-height: var(--ivch-row);
+  text-align: right;
+}
+.t-ivch-date:hover .t-ivch-date-d {
+  text-decoration: underline;
+}
+.t-ivch-date-d {
+  font-weight: 700;
+}
+
+/* party block */
+.t-ivch-party {
+  flex: none;
+  padding: 0 0 4px 4px;
+}
+.t-ivch-party .t-row .t-input {
+  max-width: 45%;
+}
+.t-ivch-curbal .t-label,
+.t-ivch-curbal .t-colon,
+.t-ivch-curbal .t-value {
+  color: var(--ivch-muted);
+  font-style: italic;
+}
+.t-ivch-curbal .t-value {
+  font-weight: 700;
+}
+
+/* item grids (scroll between the header and the pinned narration) */
+.t-ivch-grids {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+}
+.t-ivch-grid {
+  border-top: 2px solid var(--ivch-rule);
+  padding-bottom: calc(var(--ivch-row) * 0.5);
+}
+.t-ivch-grid.has-godown {
+  --ivch-cols: minmax(0, 1fr) max(100px, calc(var(--t-u, 1px) * 200)) max(80px, calc(var(--t-u, 1px) * 140))
+    max(80px, calc(var(--t-u, 1px) * 130)) max(34px, calc(var(--t-u, 1px) * 50)) var(--ivch-num);
+}
+.t-ivch-grid.has-due {
+  --ivch-cols: minmax(0, 1fr) max(80px, calc(var(--t-u, 1px) * 120)) max(80px, calc(var(--t-u, 1px) * 140))
+    max(80px, calc(var(--t-u, 1px) * 130)) max(34px, calc(var(--t-u, 1px) * 50)) var(--ivch-num);
+}
+.t-ivch-grid.has-godown.has-due {
+  --ivch-cols: minmax(0, 1fr) max(100px, calc(var(--t-u, 1px) * 200)) max(80px, calc(var(--t-u, 1px) * 120))
+    max(80px, calc(var(--t-u, 1px) * 140)) max(80px, calc(var(--t-u, 1px) * 130))
+    max(34px, calc(var(--t-u, 1px) * 50)) var(--ivch-num);
+}
+.t-ivch-pane-title {
+  padding: 0 4px;
+  border-bottom: 1px solid var(--ivch-rule);
+  font-weight: 700;
+  text-align: center;
+}
+.t-ivch-row {
+  display: grid;
+  grid-template-columns: var(--ivch-cols);
+  column-gap: var(--t-pad, 8px);
+  align-items: center;
+  min-width: 600px;
+  min-height: var(--ivch-row);
+  padding: 0 var(--t-pad, 8px) 0 4px;
+}
+.t-ivch-caption {
+  margin-bottom: calc(var(--ivch-row) * 0.4);
+  border-bottom: 1px solid var(--ivch-rule);
+  font-weight: 700;
+}
+.t-ivch-caption .t-ivch-c-per {
+  font-weight: 400;
+}
+.t-ivch-row > .t-ivch-c-qty,
+.t-ivch-row > .t-ivch-c-rate,
+.t-ivch-row > .t-ivch-c-amount {
+  text-align: right;
+}
+.t-ivch-row > span {
+  min-width: 0;
+}
+.t-ivch-line:focus-within {
+  background: var(--t-row-active, #feedc1);
+}
+.t-ivch-line .t-input {
+  color: #000;
+  font-weight: 700;
+}
+.t-ivch-line.is-empty .t-ivch-c-item .t-input:not(:focus) {
+  background: transparent;
+}
+.t-ivch-line .t-number-wrap {
+  gap: 3px;
+}
+.t-ivch-line .t-suffix {
+  color: #000;
+  font-weight: 700;
+}
+.t-ivch-per-text {
+  font-weight: 700;
+}
+.t-ivch-warn {
+  grid-column: 1 / -1;
+  padding-left: var(--t-indent, 16px);
+  color: var(--t-negative, #e00000);
+  font-style: italic;
+  font-weight: 700;
+}
+.t-ivch-total {
+  margin-top: 2px;
+  font-weight: 700;
+}
+.t-ivch-total .t-ivch-c-qty:not(:empty),
+.t-ivch-total .t-ivch-c-amount {
+  border-top: 1px solid var(--ivch-rule);
+}
+
+/* narration (pinned to the bottom of the screen) */
+.t-ivch-foot {
+  flex: none;
+  padding: 4px 0 calc(var(--ivch-row) * 0.4) 4px;
+  border-top: 1px solid var(--ivch-rule);
+}
+.t-ivch-foot .t-input {
+  max-width: 55%;
+  color: #000;
+}
+
+@media (max-width: 760px) {
+  .t-ivch-head {
+    flex-wrap: wrap;
+  }
+  .t-ivch-party .t-row .t-input,
+  .t-ivch-foot .t-input {
+    max-width: 100%;
+  }
+}
+
+/* Stock Journal: Source (Consumption) and Destination (Production) side by side like
+   TallyPrime, with narrower columns; the panes stack only on narrow windows. (tools) */
+.t-ivch--stock-journal .t-ivch-grids {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  /* One row at least as tall as the pane, so the divider runs down to the narration. */
+  grid-auto-rows: minmax(100%, auto);
+  align-items: stretch;
+}
+.t-ivch--stock-journal .t-ivch-grid + .t-ivch-grid {
+  border-left: 1px solid var(--ivch-rule);
+}
+.t-ivch--stock-journal .t-ivch-grid {
+  --ivch-num: max(76px, calc(var(--t-u, 1px) * 130));
+  --ivch-cols: minmax(0, 1fr) max(56px, calc(var(--t-u, 1px) * 110)) max(56px, calc(var(--t-u, 1px) * 100))
+    max(28px, calc(var(--t-u, 1px) * 44)) var(--ivch-num);
+}
+.t-ivch--stock-journal .t-ivch-grid.has-godown {
+  --ivch-cols: minmax(0, 1fr) max(70px, calc(var(--t-u, 1px) * 130)) max(56px, calc(var(--t-u, 1px) * 110))
+    max(56px, calc(var(--t-u, 1px) * 100)) max(28px, calc(var(--t-u, 1px) * 44)) var(--ivch-num);
+}
+.t-ivch--stock-journal .t-ivch-grid.has-due,
+.t-ivch--stock-journal .t-ivch-grid.has-godown.has-due {
+  --ivch-cols: minmax(0, 1fr) max(70px, calc(var(--t-u, 1px) * 130)) max(60px, calc(var(--t-u, 1px) * 100))
+    max(56px, calc(var(--t-u, 1px) * 110)) max(56px, calc(var(--t-u, 1px) * 100))
+    max(28px, calc(var(--t-u, 1px) * 44)) var(--ivch-num);
+}
+.t-ivch--stock-journal .t-ivch-row {
+  min-width: 0;
+  column-gap: max(4px, calc(var(--t-u, 1px) * 8));
+}
+@media (max-width: 1000px) {
+  .t-ivch--stock-journal .t-ivch-grids {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+  }
+  .t-ivch--stock-journal .t-ivch-grid + .t-ivch-grid {
+    border-left: 0;
+  }
+  .t-ivch--stock-journal .t-ivch-row {
+    min-width: 600px;
+  }
+}

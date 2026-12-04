@@ -2721,6 +2721,42 @@ export type Database = {
         };
         Relationships: [];
       };
+      tally_records: {
+        Row: {
+          id: string;
+          company_id: string;
+          kind: string;
+          data: Json;
+          deleted: boolean;
+          seq: number;
+          updated_at: string;
+          updated_by: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id: string;
+          company_id: string;
+          kind: string;
+          data?: Json;
+          deleted?: boolean;
+          seq: number;
+          updated_at?: string;
+          updated_by?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          company_id?: string;
+          kind?: string;
+          data?: Json;
+          deleted?: boolean;
+          seq?: number;
+          updated_at?: string;
+          updated_by?: string | null;
+          created_at?: string;
+        };
+        Relationships: [];
+      };
       testimonials: {
         Row: {
           id: string;
@@ -2848,6 +2884,7 @@ export type Database = {
       refresh_product_facets: { Args: { p_product_id: string }; Returns: undefined };
       restock_order: { Args: { p_order_id: string }; Returns: undefined };
       search_products: { Args: { q: string; max_results?: number }; Returns: Database["public"]["Tables"]["products"]["Row"][] };
+      tally_push: { Args: { p_rows: Json }; Returns: Json };
     };
     Enums: {
       b2b_price_visibility: "public" | "range" | "login" | "approved";

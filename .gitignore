@@ -28,3 +28,6 @@ supabase/.branches
 *.pem
 npm-debug.log*
 .vercel
+
+# esbuild bundle of the /admin/tally e2e harness
+/tests/e2e/tally/harness/dist
