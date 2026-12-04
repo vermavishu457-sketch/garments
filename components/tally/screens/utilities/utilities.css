@@ -1,0 +1,368 @@
+/* =============================================================================
+   Utilities area: Banking (BRS, cheque register …), Data (backup, restore,
+   import, export, sync, repair), Help, Features (F11), Configure (F12).
+   Uses the shared tokens on .tally-root.
+   ============================================================================= */
+
+.t-ut-page {
+  padding: 10px 18px 24px;
+  background: var(--t-panel-bg);
+  min-height: 100%;
+}
+.t-ut-heading {
+  font-weight: 700;
+  text-align: center;
+  margin: 0 0 2px;
+}
+.t-ut-subheading {
+  text-align: center;
+  font-style: italic;
+  margin: 0 0 8px;
+}
+.t-ut-rule {
+  border: 0;
+  border-top: 1px solid var(--t-rule);
+  margin: 8px 0;
+}
+.t-ut-info {
+  display: grid;
+  grid-template-columns: 220px 14px minmax(0, 1fr);
+  line-height: 21px;
+}
+.t-ut-info > .t-ut-k {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.t-ut-info > .t-ut-c {
+  text-align: center;
+}
+.t-ut-info > .t-ut-v {
+  font-weight: 700;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.t-ut-note {
+  color: var(--t-muted);
+  font-style: italic;
+  margin: 6px 0;
+}
+.t-ut-error {
+  color: var(--t-error);
+  font-weight: 700;
+  margin: 6px 0;
+}
+.t-ut-ok {
+  color: var(--t-success);
+  font-weight: 700;
+  margin: 6px 0;
+}
+.t-ut-section-title {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  margin: 12px 0 4px;
+}
+.t-ut-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0;
+}
+.t-ut-btn {
+  border: 1px solid var(--t-btn-border) !important;
+  background: var(--t-btn-bg) !important;
+  padding: 1px 10px !important;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+.t-ut-btn:hover,
+.t-ut-btn:focus-visible {
+  background: var(--t-sel-bg) !important;
+  outline: none;
+}
+.t-ut-btn .t-ut-btn-key {
+  font-weight: 700;
+  margin-right: 4px;
+}
+.t-ut-btn:disabled {
+  color: var(--t-btn-disabled);
+  cursor: default;
+}
+
+/* file choice row */
+.t-ut-file {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 21px;
+}
+.t-ut-file-name {
+  font-weight: 700;
+  color: var(--t-input-fg);
+  overflow-wrap: anywhere;
+}
+.t-ut-drop {
+  margin: 10px 0;
+  padding: 14px;
+  border: 1px dashed var(--t-border);
+  text-align: center;
+  color: var(--t-muted);
+}
+.t-ut-drop.is-over {
+  background: var(--t-input-focus-bg);
+  color: var(--t-text);
+}
+
+/* small count tables (preview of an import, pending changes) */
+.t-ut-counts {
+  display: grid;
+  grid-template-columns: minmax(160px, 260px) 120px;
+  margin: 4px 0 8px;
+}
+.t-ut-counts > div {
+  padding: 0 6px;
+  line-height: 20px;
+}
+.t-ut-counts > .t-ut-num {
+  text-align: right;
+  font-weight: 700;
+}
+.t-ut-counts > .t-ut-head {
+  font-weight: 700;
+  border-bottom: 1px solid var(--t-rule);
+}
+.t-ut-warnings {
+  max-height: 160px;
+  overflow: auto;
+  border: 1px solid var(--t-rule);
+  padding: 4px 8px;
+  margin: 4px 0 8px;
+  font-size: 12px;
+}
+
+/* --------------------------------------------------------- virtual table */
+.t-vt {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+  background: var(--t-panel-bg);
+}
+.t-vt-head,
+.t-vt-row,
+.t-vt-foot-row {
+  display: grid;
+  align-items: center;
+}
+.t-vt-head {
+  border-top: 1px solid var(--t-rule);
+  border-bottom: 1px solid var(--t-rule);
+  font-weight: 700;
+  flex: none;
+}
+.t-vt-head > div {
+  padding: 2px 6px;
+  line-height: 17px;
+}
+.t-vt-head > div + div {
+  border-left: 1px solid var(--t-rule);
+}
+.t-vt-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  position: relative;
+}
+.t-vt-spacer {
+  position: relative;
+}
+.t-vt-row {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 21px;
+  line-height: 21px;
+  cursor: default;
+}
+.t-vt-row > div {
+  padding: 0 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.t-vt-row.is-active {
+  background: var(--t-sel-bg);
+  color: var(--t-sel-fg);
+}
+.t-vt-row.is-changed > .t-vt-bankdate {
+  font-weight: 700;
+  color: var(--t-input-fg);
+}
+.t-vt-row.is-active.is-changed > .t-vt-bankdate {
+  color: var(--t-sel-fg);
+}
+.t-vt-row .t-input {
+  height: 19px;
+  background: var(--t-input-focus-bg);
+  border-bottom: 1px solid var(--t-input-fg);
+}
+.t-vt-empty {
+  padding: 14px;
+  color: var(--t-muted);
+  font-style: italic;
+}
+.t-vt-foot {
+  flex: none;
+  border-top: 1px solid var(--t-text);
+  background: var(--t-panel-bg);
+}
+.t-vt-foot-row {
+  line-height: 21px;
+}
+.t-vt-foot-row > div {
+  padding: 0 6px;
+  white-space: nowrap;
+}
+.t-vt-foot-row.is-bold {
+  font-weight: 700;
+}
+.t-vt-foot-row.is-total {
+  border-top: 1px solid var(--t-rule);
+  border-bottom: 3px double var(--t-text);
+  font-weight: 700;
+}
+.t-r {
+  text-align: right;
+}
+.t-c {
+  text-align: center;
+}
+
+.t-ut-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 4px 8px;
+  flex: none;
+}
+.t-ut-caption-left {
+  font-weight: 700;
+}
+.t-ut-caption-right {
+  text-align: right;
+}
+.t-ut-caption-right > div:first-child {
+  font-weight: 700;
+}
+
+/* -------------------------------------------------------- features / F12 */
+.t-features .t-form-col .t-label {
+  flex-basis: 320px;
+  width: 320px;
+}
+.t-features .is-sub .t-label {
+  padding-left: 14px;
+}
+.t-features-company {
+  font-weight: 700;
+  border-top: 1px solid var(--t-rule);
+  border-bottom: 1px solid var(--t-rule);
+  padding: 4px 0;
+  margin-bottom: 6px;
+}
+/* F11 (§3.4): the colon column sits near the right edge of each half, values are
+   regular (not bold) and the Yes/No box is narrow. */
+.t-features[data-testid='t-features'] .t-form-col .t-row .t-label {
+  flex: 1 1 auto !important;
+  width: auto !important;
+}
+.t-features[data-testid='t-features'] .t-form-col .t-row .t-value {
+  flex: 0 0 max(80px, calc(var(--t-u) * 130));
+}
+.t-features[data-testid='t-features'] .t-form-col input.t-input,
+.t-features[data-testid='t-features'] .t-ut-v {
+  font-weight: 400 !important;
+}
+.t-features[data-testid='t-features'] .t-form-section-title {
+  margin-bottom: calc(var(--t-row) * 0.3);
+}
+.t-features[data-testid='t-features'] .t-form-col + .t-form-col {
+  padding-left: calc(var(--t-u) * 28);
+}
+
+/* ------------------------------------------------------------- shortcuts */
+.t-shortcuts {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--t-panel-bg);
+}
+.t-shortcuts-search {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 8px 18px;
+  border-bottom: 1px solid var(--t-rule);
+  flex: none;
+}
+.t-shortcuts-search .t-input {
+  width: 320px;
+  background: var(--t-input-focus-bg);
+}
+.t-shortcuts-list {
+  flex: 1;
+  overflow: auto;
+  padding: 4px 18px 20px;
+  columns: 2 460px;
+  column-gap: 32px;
+}
+.t-shortcuts-group {
+  break-inside: avoid;
+  margin-bottom: 10px;
+}
+.t-shortcuts-group-title {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  margin: 6px 0 2px;
+}
+.t-shortcuts-row {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  line-height: 20px;
+}
+.t-shortcuts-key {
+  font-weight: 700;
+  color: var(--t-input-fg);
+}
+
+/* ------------------------------------------------------------ export box */
+.t-export-box .t-label {
+  flex-basis: 110px;
+  width: 110px;
+}
+
+@media (max-width: 900px) {
+  .t-ut-info {
+    grid-template-columns: 150px 14px minmax(0, 1fr);
+  }
+  .t-features .t-form-col .t-label {
+    flex-basis: 220px;
+    width: 220px;
+  }
+}
+
+@media print {
+  .t-vt-body {
+    overflow: visible;
+  }
+  .t-vt-row.is-active {
+    background: none;
+  }
+  .t-ut-actions,
+  .t-ut-drop,
+  .t-shortcuts-search {
+    display: none !important;
+  }
+}

@@ -1,0 +1,734 @@
+/* =============================================================================
+   Voucher sub-screens (bill-wise, cost, bank, party details), anchored field
+   popups, print preview + printed documents, and the F10 voucher type list.
+   Owned by the voucher-extras area. Classes: t-x-* (sub-screens), t-print-* /
+   t-pd-* (print), t-vo-* (List of Voucher Types).
+   ============================================================================= */
+
+/* ---------------------------------------------------------- sub-screen frame */
+.t-x-frame {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  max-width: calc(100% - 16px);
+  max-height: calc(100% - 16px);
+  background: var(--t-dialog-bg, #fff);
+  border: 1px solid var(--t-popup-border, #696969);
+  box-shadow: 0 2px 8px #00000026;
+  font-size: var(--t-fs, 13px);
+  line-height: var(--t-row, 19px);
+}
+.t-x-title {
+  position: relative;
+  flex: none;
+  padding: 1px 30px;
+  background: var(--t-panel-hdr, #2a67b1);
+  color: #fff;
+  text-align: center;
+}
+.t-x-title .t-close-x {
+  top: 50%;
+  right: 4px;
+  transform: translateY(-50%);
+  color: #fff;
+}
+.t-x-heading {
+  flex: none;
+  padding: 6px 12px 4px;
+  text-align: center;
+  border-bottom: 1px solid var(--t-divider, #c9c9c9);
+}
+.t-x-heading b {
+  font-weight: 700;
+}
+.t-x-form.t-form {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+  padding: 0;
+}
+
+/* ------------------------------------------------------------------- grids */
+.t-x-grid {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 2px 0 6px;
+}
+/* line grids get room to grow, like TallyPrime's sub-screens */
+.t-x-bills,
+.t-x-costs {
+  min-height: min(calc(var(--t-row, 19px) * 10), 45vh);
+}
+.t-x-grid-head,
+.t-x-grid-row,
+.t-x-grid-total {
+  display: grid;
+  align-items: center;
+  column-gap: 10px;
+  padding: 0 12px;
+  min-height: var(--t-row, 19px);
+}
+.t-x-grid-head {
+  font-weight: 700;
+  border-bottom: 1px solid var(--t-divider, #c9c9c9);
+  margin-bottom: 4px;
+  padding-top: 2px;
+  padding-bottom: 2px;
+  white-space: nowrap;
+}
+.t-x-grid-row:focus-within {
+  background: var(--t-row-active, #feedc1);
+}
+.t-x-grid-total {
+  border-top: 1px solid var(--t-divider, #c9c9c9);
+  margin-top: 4px;
+  padding-top: 2px;
+}
+.t-x-grid .t-num,
+.t-x-grid-total .t-num {
+  text-align: right;
+}
+.t-x-grid-row > span {
+  min-width: 0;
+}
+.t-x-grid .t-input {
+  width: 100%;
+  font-weight: 700;
+}
+.t-x-bills .t-x-grid-head,
+.t-x-bills .t-x-grid-row,
+.t-x-bills .t-x-grid-total {
+  grid-template-columns: 120px minmax(0, 1.4fr) minmax(0, 1fr) 150px 44px;
+}
+/* TallyPrime's bill-wise captions are regular weight, followed by a blank row */
+.t-x-bills .t-x-grid-head {
+  font-weight: 400;
+  margin-bottom: calc(var(--t-row, 19px) * 0.6);
+}
+.t-x-costs .t-x-grid-head,
+.t-x-costs .t-x-grid-row,
+.t-x-costs .t-x-grid-total {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) 160px;
+}
+.t-x-bank .t-x-grid-head,
+.t-x-bank .t-x-grid-row {
+  grid-template-columns: minmax(0, 1fr) 160px;
+}
+.t-x-bank-sub {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px 24px;
+  padding: 2px 12px 2px 28px;
+}
+.t-x-sub-field {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.t-x-sub-label {
+  flex: 0 0 110px;
+  font-style: italic;
+}
+.t-x-sub-field .t-input {
+  flex: 1;
+  min-width: 0;
+  font-weight: 700;
+}
+.t-x-static {
+  display: inline-block;
+  padding: 0 3px;
+  font-weight: 700;
+}
+.t-x-due {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.t-x-due i {
+  white-space: nowrap;
+  font-size: 0.9em;
+}
+.t-x-drcr {
+  width: 100%;
+  text-align: center;
+  cursor: pointer;
+}
+.t-x-date {
+  width: 100%;
+}
+
+/* ------------------------------------------------------------- bottom bar */
+.t-x-bar {
+  flex: none;
+  display: flex;
+  gap: 4px;
+  padding: 3px 4px;
+  background: var(--t-bb-bg, #b7d8f0);
+}
+.tally-root .t-x-bar-btn {
+  flex: 0 1 auto;
+  min-width: 96px;
+  padding: 1px 10px;
+  background: var(--t-btn-face, #fff);
+  border-bottom: 2px solid #cadbe5;
+  text-align: left;
+  white-space: nowrap;
+}
+.tally-root .t-x-bar-btn:hover {
+  background: var(--t-row-active, #feedc1);
+}
+.tally-root .t-x-bar-btn:disabled {
+  color: var(--t-btn-off, #a2a2a2);
+}
+.t-x-bar-key {
+  color: var(--t-btn-keyc, #4da1d9);
+  font-weight: 700;
+}
+
+/* ------------------------------------------------- anchored field popups */
+.t-x-select {
+  display: block;
+  position: relative;
+}
+.t-x-pop {
+  position: fixed;
+  z-index: 96;
+  display: flex;
+  flex-direction: column;
+  min-height: 60px;
+  background: var(--t-panel, #e2f1fc);
+  border: 1px solid var(--t-popup-border, #696969);
+  box-shadow: 0 3px 10px #00000033;
+  font-weight: 400;
+}
+.t-x-pop-title {
+  flex: none;
+  padding: 0 10px;
+  background: var(--t-panel-hdr, #2a67b1);
+  color: #fff;
+}
+.t-x-pop-actions {
+  flex: none;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 0 10px;
+  border-bottom: 1px solid var(--t-list-sep, #a2a2a2);
+}
+.tally-root .t-x-pop-actions button {
+  font-weight: 700;
+}
+.t-x-pop-head {
+  flex: none;
+  display: grid;
+  column-gap: 10px;
+  padding: 0 10px;
+  font-weight: 700;
+  border-bottom: 1px solid var(--t-list-sep, #a2a2a2);
+  white-space: nowrap;
+}
+.t-x-pop-items {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 2px 0;
+}
+.t-x-pop-header {
+  padding: 2px 10px 0;
+  font-weight: 700;
+}
+.t-x-pop-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 10px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.t-x-pop-item[style*='grid-template-columns'] {
+  display: grid;
+}
+.t-x-pop-item > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.t-x-pop-item.is-active {
+  background: var(--t-sel, #fec530);
+}
+.t-x-pop-item.is-special {
+  font-style: italic;
+}
+.t-x-pop-head .t-num,
+.t-x-pop-item .t-num {
+  text-align: right;
+}
+.t-x-pop-item .t-num {
+  font-style: italic;
+}
+.t-x-pop-sub {
+  color: var(--t-muted, #696969);
+  font-size: 0.9em;
+}
+.t-x-pop-empty {
+  padding: 2px 10px;
+  color: var(--t-muted, #696969);
+  font-style: italic;
+  white-space: normal;
+}
+
+/* ----------------------------------------------------------- party details */
+.t-x-party .t-x-form {
+  overflow: auto;
+}
+.t-x-party-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0 18px;
+  padding: 4px 12px 8px;
+}
+.t-x-party-col + .t-x-party-col {
+  border-left: 1px solid var(--t-divider, #c9c9c9);
+  padding-left: 18px;
+}
+.t-x-party .t-label {
+  flex: 0 0 150px;
+}
+.t-x-party .t-x-select .t-input {
+  width: 100%;
+}
+
+@media (max-width: 760px) {
+  .t-x-party-cols {
+    grid-template-columns: 1fr;
+  }
+  .t-x-party-col + .t-x-party-col {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .t-x-bills .t-x-grid-head,
+  .t-x-bills .t-x-grid-row,
+  .t-x-bills .t-x-grid-total {
+    grid-template-columns: 90px minmax(0, 1fr) 70px 100px 36px;
+    column-gap: 4px;
+    padding: 0 6px;
+  }
+  .t-x-bank-sub {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================ print preview */
+.t-print-layer {
+  position: fixed;
+  z-index: 90;
+  top: var(--t-hdr-h, 46px);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--t-dim, #b6bcbf);
+}
+.t-print-toolbar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 2px 4px 2px 12px;
+  background: var(--t-title-bg, #88bee6);
+  font-weight: 700;
+}
+.t-print-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.tally-root .t-print-actions .t-close-x {
+  position: static;
+  transform: none;
+  color: #000;
+}
+.t-print-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 16px 8px 32px;
+}
+
+/* --------------------------------------------------------- the document */
+.t-print-doc {
+  width: 794px;
+  max-width: 100%;
+  min-height: 1000px;
+  margin: 0 auto;
+  padding: 28px 32px;
+  background: #fff;
+  color: #000;
+  box-shadow: 0 2px 10px #0000004d;
+  font-family: Arial, 'Liberation Sans', Helvetica, sans-serif;
+  font-size: 12px;
+  line-height: 1.35;
+}
+.t-print-doc b,
+.t-pd-strong {
+  font-weight: 700;
+}
+.t-pd-doc-title {
+  position: relative;
+  margin-bottom: 4px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 700;
+}
+.t-pd-copy {
+  position: absolute;
+  right: 0;
+  bottom: 1px;
+  font-size: 10px;
+  font-weight: 400;
+  font-style: italic;
+}
+.t-pd-irn {
+  margin-bottom: 4px;
+  font-size: 10.5px;
+  word-break: break-all;
+}
+.t-pd-box {
+  border: 1px solid #000;
+}
+.t-pd-box + .t-pd-box,
+.t-pd-box + .t-pd-table,
+.t-pd-table + .t-pd-box,
+.t-pd-table + .t-pd-table {
+  border-top: 0;
+}
+.t-pd-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.t-pd-left {
+  border-right: 1px solid #000;
+}
+.t-pd-block {
+  padding: 4px 6px;
+}
+.t-pd-block + .t-pd-block {
+  border-top: 1px solid #000;
+}
+.t-pd-company {
+  font-size: 14px;
+  font-weight: 700;
+}
+.t-pd-cap {
+  font-size: 11px;
+}
+.t-pd-right {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: minmax(34px, auto);
+}
+.t-pd-cell {
+  padding: 2px 6px;
+  border-bottom: 1px solid #000;
+}
+.t-pd-cell:nth-child(odd):not(.is-wide) {
+  border-right: 1px solid #000;
+}
+.t-pd-cell.is-wide {
+  grid-column: 1 / -1;
+  border-bottom: 0;
+}
+.t-pd-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid #000;
+}
+.t-pd-table th,
+.t-pd-table td {
+  padding: 2px 5px;
+  border-left: 1px solid #000;
+  border-right: 1px solid #000;
+  vertical-align: top;
+}
+.t-pd-table th {
+  border-bottom: 1px solid #000;
+  font-weight: 400;
+  text-align: center;
+}
+.t-pd-table th.t-num {
+  text-align: right;
+}
+.t-pd-table .t-num {
+  text-align: right;
+  white-space: nowrap;
+}
+.t-pd-table tfoot td {
+  border-top: 1px solid #000;
+}
+.t-pd-sl {
+  width: 34px;
+  text-align: center;
+}
+.t-pd-desc {
+  font-style: italic;
+  font-size: 11px;
+}
+.t-pd-subtotal td.t-num {
+  border-top: 1px solid #000;
+}
+.t-pd-filler td {
+  height: 40px;
+}
+.t-pd-words {
+  padding: 3px 6px;
+}
+.t-pd-row-between {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.t-pd-tax th,
+.t-pd-tax td {
+  border-bottom: 1px solid #000;
+}
+.t-pd-foot {
+  padding: 4px 6px;
+}
+.t-pd-remarks {
+  margin-top: 2px;
+}
+.t-pd-sign {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 16px;
+  margin-top: 8px;
+}
+.t-pd-decl {
+  flex: 1;
+  font-size: 11px;
+}
+.t-pd-auth {
+  flex: 0 0 45%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 70px;
+  padding: 4px 6px;
+  border-top: 1px solid #000;
+  border-left: 1px solid #000;
+  text-align: right;
+}
+.t-pd-auth-line {
+  margin-top: auto;
+}
+.t-pd-note {
+  margin-top: 6px;
+  text-align: center;
+  font-size: 11px;
+}
+
+/* voucher slip */
+.t-pd-vhead {
+  margin-bottom: 10px;
+  text-align: center;
+}
+.t-pd-vtitle {
+  margin: 8px 0 10px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.t-pd-vhead .t-pd-row-between {
+  text-align: left;
+}
+.t-pd-slip td {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+.t-pd-amtcol {
+  width: 130px;
+}
+.t-pd-acc {
+  margin: 2px 0 2px 16px;
+}
+.t-pd-alloc {
+  margin-left: 18px;
+  font-size: 11px;
+  font-style: italic;
+}
+.t-pd-alloc-amt {
+  margin-left: 12px;
+}
+.t-pd-narr {
+  margin: 0 0 4px 16px;
+}
+.t-pd-drcr {
+  display: inline-block;
+  width: 22px;
+}
+.t-pd-party-line,
+.t-pd-narr-block {
+  margin: 6px 0;
+}
+.t-pd-stock {
+  margin-top: 8px;
+}
+.t-pd-stock th,
+.t-pd-stock td {
+  border-bottom: 1px solid #000;
+}
+.t-pd-vsign {
+  margin-top: 48px;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 10mm;
+  }
+  body:has(.t-print-doc) * {
+    visibility: hidden !important;
+  }
+  body:has(.t-print-doc) .t-print-doc,
+  body:has(.t-print-doc) .t-print-doc * {
+    visibility: visible !important;
+  }
+  .tally-root:has(.t-print-doc) {
+    position: static !important;
+    overflow: visible !important;
+    background: #fff !important;
+  }
+  .tally-root:has(.t-print-doc) .t-app > :not(.t-print-layer) {
+    display: none !important;
+  }
+  .tally-root:has(.t-print-doc) .t-app {
+    display: block !important;
+    height: auto !important;
+  }
+  .t-print-layer {
+    position: static !important;
+    display: block !important;
+    background: none !important;
+  }
+  .t-print-toolbar {
+    display: none !important;
+  }
+  .t-print-scroll {
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+  .t-print-doc {
+    width: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+  }
+  .t-pd-table tr,
+  .t-pd-sign {
+    break-inside: avoid;
+  }
+}
+
+/* ===================================================== List of Voucher Types */
+.t-vo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  padding-top: calc(var(--t-u, 1px) * 40);
+}
+.t-vo-box {
+  width: calc(var(--t-u, 1px) * 634);
+  min-width: 300px;
+  max-width: calc(100% - 16px);
+  padding: 4px 10px 6px;
+  background: #fff;
+  border: 1px solid var(--t-popup-border, #696969);
+  border-bottom: 0;
+  text-align: center;
+}
+.t-vo-heading {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.t-vo-input {
+  display: block;
+  min-height: var(--t-row, 19px);
+  margin-top: 3px;
+  padding: 0 4px;
+  background: var(--t-field-bg, #fee8af);
+  border: 1px solid var(--t-field-border, #0888c8);
+  font-weight: 700;
+  text-align: left;
+}
+.t-vo-list {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  width: calc(var(--t-u, 1px) * 634);
+  min-width: 300px;
+  max-width: calc(100% - 16px);
+  background: var(--t-panel, #e2f1fc);
+  border: 1px solid var(--t-popup-border, #696969);
+}
+.t-vo-title {
+  padding: 0 10px;
+  background: var(--t-panel-hdr, #2a67b1);
+  color: #fff;
+}
+.t-vo-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding: 2px 0;
+  border-bottom: 1px solid var(--t-list-sep, #a2a2a2);
+}
+.t-vo-items {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 2px 0 8px;
+}
+.t-vo-section {
+  padding: 4px 10px 0;
+  font-weight: 700;
+}
+.t-vo-item,
+.t-vo-action {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 10px 0 22px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.t-vo-action {
+  padding: 0 10px;
+}
+.t-vo-item.is-active,
+.t-vo-action.is-active {
+  background: var(--t-sel, #fec530);
+}
+.t-vo-item.is-inactive {
+  color: var(--t-muted, #696969);
+  font-style: italic;
+}
+.t-vo-item.is-current {
+  font-weight: 700;
+}
+.t-vo-key {
+  color: var(--t-menu-hotkey, #2a67b1);
+}
+.t-vo-empty {
+  padding: 2px 22px;
+  color: var(--t-muted, #696969);
+  font-style: italic;
+}

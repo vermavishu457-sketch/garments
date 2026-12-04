@@ -1,0 +1,135 @@
+/* Security Control and TallyVault (components/tally/screens/security). Layout only: boxes come
+   from the shared primitives (DialogFrame, TForm, ListPopup, the report frame). */
+
+.t-sec-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  background: var(--t-body-bg);
+}
+.t-sec-page > .t-form {
+  flex: 1;
+}
+.t-sec-heading {
+  margin: 0 0 calc(var(--t-u) * 8);
+  font-weight: 700;
+  text-align: center;
+}
+.t-sec-note {
+  margin: calc(var(--t-u) * 4) 0;
+  color: var(--t-muted);
+  font-style: italic;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.t-sec-warn {
+  margin: calc(var(--t-u) * 4) 0;
+  font-style: italic;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.t-sec-error {
+  margin: calc(var(--t-u) * 4) 0;
+  color: var(--t-error);
+  font-weight: 700;
+  line-height: 1.3;
+}
+.t-sec-ok {
+  font-weight: 700;
+}
+.t-sec-company {
+  margin-bottom: calc(var(--t-u) * 8);
+  font-weight: 700;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.t-sec-rule {
+  height: 0;
+  margin: calc(var(--t-row) * 0.5) 0;
+  border-top: 1px solid var(--t-divider);
+}
+
+/* grids: Users and Passwords, Disallow / Allow facilities */
+.t-sec-grid {
+  --sec-cols: minmax(0, 1fr) minmax(0, 1fr);
+  min-width: 0;
+}
+.t-sec-grid-row {
+  display: grid;
+  grid-template-columns: var(--sec-cols);
+  gap: 0 calc(var(--t-u) * 12);
+  align-items: center;
+  min-height: var(--t-row);
+  line-height: var(--t-row);
+}
+.t-sec-grid-row > * {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.t-sec-grid-row .t-input {
+  width: 100%;
+}
+.t-sec-grid-row.is-caption {
+  font-weight: 700;
+  border-bottom: 1px solid var(--t-divider);
+  margin-bottom: calc(var(--t-u) * 4);
+}
+.t-sec-grid-row:focus-within {
+  background: var(--t-row-active, #feedc1);
+}
+.t-sec-grid-row .is-fixed {
+  font-weight: 700;
+  padding-left: 2px;
+}
+.t-sec-users {
+  --sec-cols: minmax(0, 1.1fr) minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);
+}
+/* Disallow above Allow: the "List of …" side panel never covers the field being edited. */
+.t-sec-lists {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--t-row) * 0.5) 0;
+  margin-top: calc(var(--t-u) * 10);
+}
+.t-sec-list-title {
+  font-weight: 700;
+  text-align: center;
+  line-height: var(--t-row);
+}
+.t-sec-facility {
+  --sec-cols: minmax(0, 0.8fr) minmax(0, 1.6fr);
+}
+
+/* Grids stay left of the side list (it opens over the right part of the main area). */
+@media (min-width: 761px) {
+  .t-sec-grid {
+    max-width: calc(100% - var(--t-side-w) - 12px);
+  }
+}
+
+@media (max-width: 760px) {
+  .t-sec-users {
+    --sec-cols: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .t-sec-users .t-sec-grid-row > :nth-child(3),
+  .t-sec-users .t-sec-grid-row > :nth-child(4) {
+    grid-column: span 1;
+  }
+}
+
+/* Long TallyPrime labels ("Set TallyVault Password to encrypt Company Data") wrap instead of being cut. */
+.t-sec-company-block .t-label,
+.t-sec-page .t-label {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.t-sec-page .t-form {
+  --t-label-w: max(220px, calc(var(--t-u) * 470));
+}
+@media (max-width: 760px) {
+  .t-sec-page .t-form {
+    --t-label-w: 46%;
+  }
+}
