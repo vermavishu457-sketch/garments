@@ -1,0 +1,277 @@
+/* Advanced inventory: batches, stock query, ageing, price lists, bill of materials. */
+
+/* ---- batch line under an item in voucher grids ---- */
+.t-adv-batch {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 calc(var(--t-pad, 8px) * 0.6);
+  min-height: var(--t-row, 19px);
+  padding-left: var(--t-indent, 18px);
+  font-style: italic;
+}
+.t-adv-batch-lbl {
+  color: #696969;
+  white-space: nowrap;
+}
+.t-adv-batch-colon {
+  color: #696969;
+}
+.t-adv-batch-input {
+  flex: 0 1 max(110px, calc(var(--t-u, 1px) * 220));
+  min-width: 80px;
+  font-style: normal;
+}
+.t-adv-batch-input .t-input {
+  width: 100%;
+  font-weight: 700;
+}
+.t-adv-batch-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 0 4px;
+}
+.t-adv-batch-date .t-input {
+  width: max(76px, calc(var(--t-u, 1px) * 110));
+  font-style: normal;
+  font-weight: 700;
+}
+.t-adv-batch-info {
+  color: #696969;
+  white-space: nowrap;
+}
+/* the item-invoice grid draws the name cell as one line; let the batch line wrap under it */
+.t-vch-name:has(.t-adv-batch),
+.t-ivch-c-item:has(.t-adv-batch) {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  height: auto;
+}
+
+/* ---- shared screen frame ---- */
+.t-adv-screen {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  background: var(--t-body-bg, #fff);
+}
+.t-adv-head {
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 0 var(--t-pad, 8px);
+  padding: 2px var(--t-pad, 8px);
+  border-bottom: 1px solid var(--t-divider, #c9c9c9);
+}
+.t-adv-head-title {
+  font-weight: 700;
+}
+.t-adv-head-right {
+  text-align: right;
+  line-height: calc(var(--t-row, 19px) * 0.92);
+}
+.t-adv-note {
+  flex: none;
+  padding: 2px var(--t-pad, 8px);
+  font-style: italic;
+  color: #696969;
+}
+.t-adv-fill {
+  flex: 1;
+  min-height: 0;
+}
+
+/* ---- stock query ---- */
+.t-sq {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0 calc(var(--t-pad, 8px) * 2);
+  padding: 0 var(--t-pad, 8px) var(--t-pad, 8px);
+  align-content: start;
+}
+.t-sq-col {
+  min-width: 0;
+}
+.t-sq-section {
+  margin-top: calc(var(--t-row, 19px) * 0.5);
+}
+.t-sq-caption {
+  font-weight: 700;
+  text-decoration: underline;
+  line-height: var(--t-row, 19px);
+}
+.t-sq-kv {
+  display: grid;
+  grid-template-columns: max(110px, calc(var(--t-u, 1px) * 210)) auto minmax(0, 1fr);
+  gap: 0 6px;
+  line-height: var(--t-row, 19px);
+}
+.t-sq-kv > span:nth-child(3n + 1) {
+  color: #333;
+}
+.t-sq-kv > span:nth-child(3n) {
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.t-sq-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.t-sq-table th {
+  font-weight: 700;
+  text-align: left;
+  border-top: 1px solid var(--t-divider, #c9c9c9);
+  border-bottom: 1px solid var(--t-divider, #c9c9c9);
+  padding: 0 4px;
+  line-height: var(--t-row, 19px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.t-sq-table td {
+  padding: 0 4px;
+  line-height: var(--t-row, 19px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.t-sq-table .is-num {
+  text-align: right;
+}
+.t-sq-table tr.is-total td {
+  font-weight: 700;
+  border-top: 1px solid var(--t-divider, #c9c9c9);
+}
+.t-sq-table tr.is-link {
+  cursor: pointer;
+}
+.t-sq-table tr.is-active td {
+  background: var(--t-sel, #fec530);
+}
+.t-sq-empty {
+  font-style: italic;
+  color: #696969;
+  line-height: var(--t-row, 19px);
+  padding: 0 4px;
+}
+@media (max-width: 760px) {
+  .t-sq {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---- editable grids (price list, bill of materials, price levels) ---- */
+.t-adv-form {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+.t-adv-form .t-form {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+.t-adv-top {
+  flex: none;
+  padding: 4px var(--t-pad, 8px);
+  border-bottom: 2px solid var(--t-divider, #c9c9c9);
+}
+.t-adv-grid {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 0 var(--t-pad, 8px);
+}
+.t-adv-row {
+  display: grid;
+  grid-template-columns: var(--adv-cols);
+  gap: 0 6px;
+  align-items: center;
+  min-height: var(--t-row, 19px);
+}
+.t-adv-row.is-caption {
+  font-weight: 700;
+  border-bottom: 1px solid var(--t-divider, #c9c9c9);
+  position: sticky;
+  top: 0;
+  background: var(--t-body-bg, #fff);
+  z-index: 1;
+}
+.t-adv-row .is-num {
+  text-align: right;
+}
+.t-adv-row .t-input {
+  width: 100%;
+}
+.t-adv-row:focus-within {
+  background: var(--t-row-active, #feedc1);
+}
+.t-adv-row .t-adv-name {
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.t-adv-row .t-adv-name.is-sub {
+  font-weight: 400;
+  font-style: italic;
+  color: #696969;
+  padding-left: var(--t-indent, 18px);
+}
+.t-adv-pl {
+  --adv-cols: minmax(0, 1fr) max(70px, calc(var(--t-u, 1px) * 120)) max(70px, calc(var(--t-u, 1px) * 120))
+    max(80px, calc(var(--t-u, 1px) * 140)) max(56px, calc(var(--t-u, 1px) * 90));
+}
+.t-adv-bom {
+  --adv-cols: minmax(0, 1fr) max(90px, calc(var(--t-u, 1px) * 200)) max(90px, calc(var(--t-u, 1px) * 160))
+    max(80px, calc(var(--t-u, 1px) * 140));
+}
+.t-adv-bom.no-godown {
+  --adv-cols: minmax(0, 1fr) max(90px, calc(var(--t-u, 1px) * 160)) max(80px, calc(var(--t-u, 1px) * 140));
+}
+.t-adv-levels {
+  --adv-cols: max(30px, calc(var(--t-u, 1px) * 50)) minmax(0, 1fr);
+  max-width: 640px;
+}
+.t-adv-total {
+  flex: none;
+  padding: 2px var(--t-pad, 8px);
+  border-top: 1px solid var(--t-divider, #c9c9c9);
+  font-weight: 700;
+  text-align: right;
+}
+.t-adv-hint {
+  color: #696969;
+  font-style: italic;
+  padding: 2px 0;
+}
+@media (max-width: 760px) {
+  .t-adv-pl {
+    --adv-cols: minmax(0, 1fr) 56px 56px 72px 48px;
+  }
+  .t-adv-bom,
+  .t-adv-bom.no-godown {
+    --adv-cols: minmax(0, 1fr) 72px 72px;
+  }
+  .t-adv-bom .t-adv-c-godown {
+    display: none;
+  }
+}
+.t-vch-row:has(.t-adv-batch),
+.t-ivch-row:has(.t-adv-batch) {
+  align-items: start;
+}
+.t-adv-open-batch {
+  padding-top: 2px;
+}

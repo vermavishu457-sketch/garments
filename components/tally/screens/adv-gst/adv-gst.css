@@ -1,0 +1,144 @@
+/* Advanced GST screens (GSTR-2A/2B, GSTR-9, e-Way Bill, e-Invoice, GST Rate Setup). */
+
+.t-agst-screen {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  background: var(--t-body-bg);
+}
+
+.t-agst-body {
+  flex: 1;
+  min-height: 0;
+}
+
+/* Summary strip under the report header ("Pending : 3  Generated : 1 …"). */
+.t-agst-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 calc(var(--t-pad) * 2.4);
+  padding: calc(var(--t-u) * 3) var(--t-pad);
+  background: var(--t-panel);
+  border-bottom: 1px solid var(--t-divider);
+  line-height: var(--t-row);
+}
+
+.t-agst-strip .t-agst-note {
+  font-style: italic;
+  color: #696969;
+}
+
+.t-agst-stat b {
+  font-weight: 700;
+}
+
+.t-agst-warn {
+  padding: 0 var(--t-pad);
+  font-style: italic;
+  background: var(--t-panel);
+  line-height: var(--t-row);
+}
+
+/* Status words in the registers. */
+.t-agst-status-pending {
+  color: #b35900;
+  font-weight: 700;
+}
+.t-agst-status-generated {
+  color: #1b7a1b;
+  font-weight: 700;
+}
+.t-agst-status-cancelled {
+  color: var(--t-negative);
+  font-weight: 700;
+}
+.t-agst-status-na {
+  color: #696969;
+}
+
+.t-agst-diff {
+  color: var(--t-negative);
+}
+
+/* GST Rate Setup: cell being edited (amber box) and changed-but-unsaved cells. */
+.t-agst-cell-input {
+  width: 100%;
+  box-sizing: border-box;
+  height: calc(var(--t-row) - 2px);
+  padding: 0 calc(var(--t-u) * 4);
+  border: 1px solid var(--t-field-border);
+  background: var(--t-field-bg);
+  font: inherit;
+  font-weight: 700;
+  text-align: inherit;
+  outline: none;
+}
+
+.t-agst-changed {
+  display: block;
+  margin: 0 calc(var(--t-cell-pad, 6px) * -1);
+  padding: 0 var(--t-cell-pad, 6px);
+  background: var(--t-field-bg);
+  font-weight: 700;
+}
+
+.t-agst-source {
+  font-style: italic;
+  color: #3f3f3f;
+}
+
+/* Validation list before a JSON export. */
+.t-agst-issues {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--t-u) * 6);
+  max-height: min(70vh, 560px);
+}
+
+.t-agst-issues-head {
+  font-weight: 700;
+}
+
+.t-agst-issues-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  border: 1px solid var(--t-divider);
+  padding: calc(var(--t-u) * 4) var(--t-pad);
+  background: #fff;
+}
+
+.t-agst-issue-group + .t-agst-issue-group {
+  margin-top: calc(var(--t-u) * 6);
+}
+
+.t-agst-issue-title {
+  font-weight: 700;
+}
+
+.t-agst-issue {
+  padding-left: var(--t-indent);
+  color: var(--t-negative);
+}
+
+.t-agst-issues-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--t-pad);
+}
+
+.t-agst-link {
+  border: 0;
+  background: none;
+  padding: 0 2px;
+  font: inherit;
+  font-weight: 700;
+  color: var(--t-yes-no);
+  cursor: pointer;
+}
+
+.t-agst-link:hover {
+  text-decoration: underline;
+}

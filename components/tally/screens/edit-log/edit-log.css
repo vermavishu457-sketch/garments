@@ -1,0 +1,132 @@
+/* =============================================================================
+   Edit Log (components/tally/screens/edit-log). Builds on reports.css / books.css
+   (.t-rb-screen, .t-report*) and vouchers.css (.t-vch*); everything here is t-el-.
+   No positioned boxes: the version view is a normal flex column under the title strip.
+   ============================================================================= */
+
+/* version view: banner + the read-only voucher / master below it */
+.t-el-page {
+  background: var(--t-panel-bg, #fff);
+}
+.t-el-banner {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 calc(var(--t-pad, 8px) * 2);
+  padding: 2px max(6px, calc(var(--t-u, 0.711px) * 8));
+  min-height: var(--t-row, 17px);
+  background: var(--t-panel, #e2f1fc);
+  border-bottom: 1px solid var(--t-divider, #c9c9c9);
+  line-height: var(--t-row, 17px);
+}
+.t-el-banner-sub {
+  font-style: italic;
+  color: var(--t-muted, #696969);
+}
+.t-el-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+}
+.t-el-body > .t-vch {
+  min-height: 100%;
+  height: auto;
+}
+
+/* read-only voucher: same layout as entry, values are plain bold text */
+.t-el-vch .t-vch-date {
+  cursor: default;
+}
+.t-el-vch .t-el-val,
+.t-el-vch .t-vch-no-value,
+.t-el-narr {
+  font-weight: 700;
+}
+.t-el-vch .t-vch-cell {
+  padding: 0 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.t-el-vch .t-vch-side-cell {
+  font-weight: 400;
+}
+.t-el-narr {
+  font-weight: 400;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.t-el-subcap {
+  padding: 0 4px;
+  font-style: italic;
+  color: var(--t-muted, #696969);
+  min-height: var(--t-row, 17px);
+  line-height: var(--t-row, 17px);
+}
+
+/* compare with current */
+.t-el-changed,
+.t-el-removed,
+.t-el-added {
+  background: #fde2e2;
+}
+.t-el-removed .t-el-val {
+  text-decoration: line-through;
+}
+.t-el-added {
+  font-style: italic;
+}
+.t-el-now {
+  margin-left: 8px;
+  color: #b00000;
+  font-weight: 400;
+  font-style: italic;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+/* header values stay on their line; long values (narration, master fields) wrap under the value */
+.t-vch-head .t-el-now {
+  white-space: nowrap;
+}
+.t-el-now.is-block,
+.t-vch-narr .t-el-now {
+  display: block;
+  margin-left: 0;
+}
+.t-el-note {
+  margin-left: 6px;
+  color: var(--t-muted, #696969);
+  font-weight: 400;
+  font-style: italic;
+}
+
+/* read-only master: long values wrap instead of clipping */
+.t-el-master .t-mform-col {
+  padding-top: 6px;
+}
+.t-el-master .t-value {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* lists: deleted records and import markers */
+.t-el-deleted .t-report-td {
+  color: var(--t-muted, #696969);
+}
+.t-el-marker .t-report-td {
+  font-style: italic;
+}
+
+@media (max-width: 760px) {
+  .t-el-banner {
+    flex-direction: column;
+  }
+  .t-vch-head .t-el-now {
+    white-space: normal;
+  }
+  /* phone: the narration takes the whole foot row, the totals go under it */
+  .t-el-vch .t-vch-foot .t-vch-narr {
+    grid-column: 1 / -1;
+  }
+}

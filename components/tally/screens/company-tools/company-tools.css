@@ -1,0 +1,276 @@
+/*
+ * Company tools (company-tools area): Group Company creation and consolidated reports,
+ * Split Company Data, Create Company from existing masters, POS invoice and POS Register.
+ * Classes: t-ct-*. Layout only — dialogs, lists, reports and the print preview reuse the
+ * shared primitives (ui/Dialog, ui/ListPopup, ui/Report, the voucher print layer).
+ */
+
+/* ------------------------------------------------------------ forms */
+
+.t-ct-form {
+  height: 100%;
+  overflow: auto;
+  padding: var(--t-pad, 8px) calc(var(--t-pad, 8px) * 2);
+  background: var(--t-body-bg, #fff);
+}
+.t-ct-form .t-form {
+  max-width: max(560px, calc(var(--t-u, 1px) * 980));
+}
+.t-ct-heading {
+  font-weight: 700;
+  text-decoration: underline;
+  line-height: var(--t-row, 19px);
+  margin: calc(var(--t-row, 19px) * 0.5) 0 calc(var(--t-row, 19px) * 0.25);
+}
+.t-ct-note {
+  color: var(--t-muted, #696969);
+  font-style: italic;
+  line-height: var(--t-row, 19px);
+  margin: 2px 0;
+  overflow-wrap: anywhere;
+}
+.t-ct-gap {
+  height: calc(var(--t-row, 19px) * 0.5);
+}
+
+/* Member companies / component-style lines */
+.t-ct-lines {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: max(420px, calc(var(--t-u, 1px) * 700));
+  border-top: 1px solid var(--t-divider, #c9c9c9);
+}
+.t-ct-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max(90px, calc(var(--t-u, 1px) * 200));
+  gap: 0 var(--t-pad, 8px);
+  align-items: center;
+  min-height: var(--t-row, 19px);
+}
+.t-ct-line.is-caption {
+  font-weight: 700;
+  border-bottom: 1px solid var(--t-divider, #c9c9c9);
+}
+.t-ct-line .t-input {
+  width: 100%;
+}
+.t-ct-line > .is-muted {
+  color: var(--t-muted, #696969);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------------------------------------------------- report screens */
+
+.t-ct-screen {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--t-body-bg, #fff);
+}
+.t-ct-screen > .t-report {
+  flex: 1;
+  min-height: 0;
+}
+.t-ct-context {
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 0 var(--t-pad, 8px);
+  padding: 0 var(--t-pad, 8px);
+  line-height: var(--t-row, 19px);
+  border-bottom: 1px solid var(--t-divider, #c9c9c9);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.t-ct-context > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.t-ct-context b {
+  font-weight: 700;
+}
+.t-report-row.t-ct-section {
+  font-weight: 700;
+  font-style: italic;
+}
+.t-report-row.t-ct-strong {
+  font-weight: 700;
+}
+.t-ct-scroll-x {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.t-ct-scroll-x > .t-report {
+  flex: 1;
+  min-height: 0;
+  min-width: var(--t-ct-min, 0px);
+}
+
+/* --------------------------------------------------------- refusal */
+
+.t-ct-refused {
+  height: 100%;
+  background: var(--t-body-bg, #fff);
+}
+
+/* --------------------------------------------------------- POS invoice */
+
+.t-ct-pos {
+  height: 100%;
+  overflow: auto;
+}
+.t-ct-pos .t-vch-head {
+  padding: 2px var(--t-pad, 8px) 0;
+}
+.t-ct-pos-body {
+  padding: 0 var(--t-pad, 8px) var(--t-pad, 8px);
+}
+.t-ct-pos-grid {
+  border-top: 1px solid var(--t-divider, #c9c9c9);
+  border-bottom: 1px solid var(--t-divider, #c9c9c9);
+}
+.t-ct-pos-row {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr) max(60px, calc(var(--t-u, 1px) * 120)) max(70px, calc(var(--t-u, 1px) * 130))
+    max(46px, calc(var(--t-u, 1px) * 70)) max(80px, calc(var(--t-u, 1px) * 160));
+  gap: 0 var(--t-pad, 8px);
+  align-items: center;
+  min-height: var(--t-row, 19px);
+}
+.t-ct-pos-row.is-caption {
+  font-weight: 700;
+  border-bottom: 1px solid var(--t-divider, #c9c9c9);
+}
+.t-ct-pos-row .t-input {
+  width: 100%;
+}
+.t-ct-pos-row > .is-num,
+.t-ct-pay-row > .is-num {
+  text-align: right;
+  white-space: nowrap;
+}
+.t-ct-pos-row.is-extra {
+  font-style: italic;
+  font-weight: 700;
+}
+.t-ct-pos-row.is-total {
+  font-weight: 700;
+  border-top: 1px solid var(--t-divider, #c9c9c9);
+}
+.t-ct-pos-sub {
+  color: var(--t-muted, #696969);
+  font-style: italic;
+  font-size: 0.9em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.t-ct-pay {
+  margin-top: calc(var(--t-row, 19px) * 0.5);
+  max-width: max(480px, calc(var(--t-u, 1px) * 980));
+}
+.t-ct-pay-row {
+  display: grid;
+  grid-template-columns:
+    max(96px, calc(var(--t-u, 1px) * 200)) max(80px, calc(var(--t-u, 1px) * 160)) minmax(0, 1fr)
+    max(80px, calc(var(--t-u, 1px) * 200));
+  gap: 0 var(--t-pad, 8px);
+  align-items: center;
+  min-height: var(--t-row, 19px);
+}
+.t-ct-pay-row.is-caption {
+  font-weight: 700;
+  border-bottom: 1px solid var(--t-divider, #c9c9c9);
+}
+.t-ct-pay-row .t-input {
+  width: 100%;
+}
+.t-ct-pay-row.is-balance {
+  font-weight: 700;
+  border-top: 1px solid var(--t-divider, #c9c9c9);
+}
+
+@media (max-width: 640px) {
+  /* Phone: no Disc % column (display: none also takes it out of the Enter order). */
+  .t-ct-pos-row {
+    grid-template-columns: minmax(0, 1fr) 52px 70px 80px;
+    gap: 0 4px;
+  }
+  .t-ct-pos-row > :nth-child(4) {
+    display: none;
+  }
+  .t-ct-pay-row {
+    grid-template-columns: 104px 76px minmax(0, 1fr) 64px;
+    gap: 0 4px;
+  }
+  .t-ct-pay-row > span:first-child {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .t-ct-line {
+    grid-template-columns: minmax(0, 1fr) 80px;
+  }
+}
+
+/* ------------------------------------------------- 80 mm receipt */
+
+.t-print-doc.t-ct-receipt {
+  width: 80mm;
+  max-width: 100%;
+  padding: 3mm;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 11px;
+  line-height: 1.35;
+  page: t-ct-receipt;
+}
+.t-ct-receipt .t-ct-r-center {
+  text-align: center;
+}
+.t-ct-receipt .t-ct-r-title {
+  text-align: center;
+  font-weight: 700;
+  font-size: 13px;
+}
+.t-ct-receipt .t-ct-r-rule {
+  border-top: 1px dashed #000;
+  margin: 2mm 0;
+}
+.t-ct-receipt .t-ct-r-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 2mm;
+}
+.t-ct-receipt .t-ct-r-row > span:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.t-ct-receipt .t-ct-r-row > span:last-child {
+  white-space: nowrap;
+}
+.t-ct-receipt .t-ct-r-item {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.t-ct-receipt .t-ct-r-total {
+  font-weight: 700;
+  font-size: 12px;
+}
+
+@page t-ct-receipt {
+  size: 80mm 297mm;
+  margin: 0;
+}
+
+.t-print-doc.t-ct-receipt {
+  min-height: 0;
+}
