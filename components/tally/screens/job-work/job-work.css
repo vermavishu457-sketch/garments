@@ -1,0 +1,32 @@
+/* Job Work reports (components/tally/screens/job-work/reports.tsx). Layout only: the table,
+   caption, cursor bar and footer come from the shared report frame (reports-inventory VTable). */
+
+.t-jw-report {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  background: var(--t-body-bg);
+}
+
+.t-jw-fill {
+  flex: 1;
+  min-height: 0;
+}
+
+.t-jw-filter {
+  padding: 2px var(--t-pad, 8px);
+  background: var(--t-panel-bg);
+  font-style: italic;
+}
+
+/* Phones: keep the columns readable and scroll the report sideways instead of squeezing
+   the Particulars column to nothing. */
+@media (max-width: 760px) {
+  .t-jw-fill {
+    overflow-x: auto;
+  }
+  .t-jw-fill > .t-report {
+    min-width: 760px;
+  }
+}

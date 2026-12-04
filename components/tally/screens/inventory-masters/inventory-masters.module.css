@@ -1,0 +1,384 @@
+/* Inventory masters (Stock Group / Category / Item, Unit, Godown): forms, secondary box, lists.
+   Uses the .tally-root tokens; every rule is scoped by a local class. */
+
+/* ------------------------------------------------------------ master forms */
+.screen {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--t-panel-bg);
+}
+.form:global(.t-form) {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 0;
+}
+.readonly {
+  display: contents;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.readonly :global(.t-input:disabled) {
+  color: var(--t-text);
+  -webkit-text-fill-color: var(--t-text);
+  opacity: 1;
+}
+
+.band {
+  padding: 8px 18px 10px;
+  border-bottom: 1px solid var(--t-rule);
+}
+.band :global(.t-label) {
+  flex-basis: 120px;
+  width: 120px;
+}
+/* Stock Item: a tall name band like TallyPrime (~7 rows down to the rule). */
+.band.tall {
+  min-height: calc(var(--t-row) * 7.2);
+}
+.band :global(.t-row:has(input[aria-label='(alias)']) .t-label) {
+  font-style: italic;
+}
+.form .bandName :global(input.t-input) {
+  max-width: min(100%, max(300px, calc(var(--t-u, 0.75px) * 560)));
+}
+/* Unit: rows spaced ~1.5x like TallyPrime's Unit Creation (§3.9). */
+.rest.roomy {
+  padding-top: calc(var(--t-row) * 0.8);
+}
+.roomy :global(.t-row) {
+  margin-bottom: calc(var(--t-row) * 0.56);
+}
+.form .roomy :global(.t-row input.t-number) {
+  width: max(60px, calc(var(--t-u, 0.75px) * 90));
+  text-align: left;
+}
+.rest {
+  flex: 1;
+  padding: 8px 18px 14px;
+}
+.rest :global(.t-label) {
+  flex-basis: 300px;
+  width: 300px;
+}
+.rest :global(.t-select),
+.rest :global(.t-input:not(.t-amount):not(.t-number):not(.t-yesno):not(.t-date)) {
+  max-width: 340px;
+}
+
+.cols {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 51fr) minmax(0, 49fr);
+  min-height: 0;
+}
+.col {
+  min-width: 0;
+  padding: 8px 18px 12px;
+}
+.col + .col {
+  border-left: 1px solid var(--t-rule);
+}
+.col :global(.t-label) {
+  flex-basis: max(210px, calc(var(--t-u, 0.75px) * 320));
+  width: max(210px, calc(var(--t-u, 0.75px) * 320));
+}
+.col :global(.t-select),
+.col :global(.t-input:not(.t-amount):not(.t-number):not(.t-yesno):not(.t-date)) {
+  max-width: 280px;
+}
+.sectionTitle {
+  margin: 8px 0 2px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.sectionTitle:first-child {
+  margin-top: 0;
+}
+.indent :global(.t-label) {
+  padding-left: 16px;
+}
+.hint {
+  padding-left: 224px;
+  color: var(--t-muted);
+  font-style: italic;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+/* Numbers / amounts / Yes-No in label rows get their fixed width from forms.css. */
+.form :global(.t-row .t-number-wrap) {
+  width: auto;
+}
+
+/* "Where : [1] Box = [12] Pcs" */
+.where {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+.form .where :global(input.t-input.t-number) {
+  width: 64px;
+}
+.whereUnit {
+  font-weight: 600;
+}
+
+/* Opening balance strip (bottom of the stock item form) */
+.opening {
+  --oq: max(150px, calc(var(--t-u, 0.75px) * 170));
+  --or: max(110px, calc(var(--t-u, 0.75px) * 140));
+  --op: max(56px, calc(var(--t-u, 0.75px) * 70));
+  --ov: max(140px, calc(var(--t-u, 0.75px) * 190));
+  --og: max(170px, calc(var(--t-u, 0.75px) * 250));
+  --ob: max(120px, calc(var(--t-u, 0.75px) * 160));
+  border-top: 1px solid var(--t-rule);
+  padding: 4px 18px 10px;
+}
+.openingGrid {
+  display: grid;
+  grid-template-columns: minmax(120px, 1fr) 14px var(--oq) var(--or) var(--op) var(--ov);
+  column-gap: max(6px, calc(var(--t-u, 0.75px) * 12));
+  align-items: center;
+  line-height: var(--t-row);
+}
+.openingGrid.withGodown {
+  grid-template-columns: minmax(120px, 1fr) 14px var(--oq) var(--or) var(--op) var(--ov) var(--og);
+}
+.openingGrid.withBatch {
+  grid-template-columns: minmax(120px, 1fr) 14px var(--oq) var(--or) var(--op) var(--ov) var(--ob);
+}
+.openingGrid.withGodown.withBatch {
+  grid-template-columns: minmax(120px, 1fr) 14px var(--oq) var(--or) var(--op) var(--ov) var(--og) var(--ob);
+}
+.capExtra,
+.openingExtra {
+  padding-left: max(8px, calc(var(--t-u, 0.75px) * 18));
+}
+.openingCap {
+  font-weight: 700;
+  text-align: right;
+}
+.openingCap.left {
+  text-align: left;
+}
+.openingLabel {
+  text-align: right;
+}
+.colon {
+  text-align: center;
+}
+.openingPer {
+  font-weight: 600;
+  color: var(--t-input-fg);
+}
+.opening :global(.t-number-wrap) {
+  width: 100%;
+}
+
+/* ------------------------------------------------- secondary (Alt+C) box */
+.secBackdrop:global(.t-dialog-backdrop) {
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: calc(var(--t-top-h) + var(--t-title-h)) 0 0;
+}
+.secBox {
+  display: flex;
+  flex-direction: column;
+  width: min(calc(100vw - var(--t-btnbar-w) - var(--t-side-w) - 10px), 980px);
+  max-height: calc(100vh - var(--t-top-h) - var(--t-title-h) - var(--t-status-h) - 6px);
+  background: var(--t-panel-bg);
+  border: 1px solid #696969;
+  box-shadow: 2px 4px 14px #00000038;
+}
+.secBox.narrow {
+  width: min(calc(100vw - var(--t-btnbar-w) - var(--t-side-w) - 10px), 640px);
+}
+.secTitle:global(.t-dialog-title) {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-right: 34px;
+  text-align: left;
+}
+.secCompany {
+  font-weight: 700;
+  opacity: 0.9;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.secBody {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+.secBody .form:global(.t-form) {
+  min-height: 0;
+}
+/* The "List of …" side panel must show above the dimmed screen while a secondary box is open. */
+:global(.tally-root):has(.secBox) :global(.t-side-slot) {
+  z-index: 95;
+}
+
+/* ------------------------------------------------------------ config (F12) */
+.config :global(.t-label) {
+  flex-basis: 330px;
+  width: 330px;
+}
+
+/* ------------------------------------------------------------------ lists */
+.list {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--t-panel-bg);
+}
+.listHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 4px 8px 2px;
+}
+.listTitle {
+  font-weight: 700;
+}
+.listCompany {
+  font-weight: 700;
+  text-align: right;
+}
+.listFilter {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 20px;
+  padding: 0 8px 2px;
+  color: var(--t-muted);
+}
+.listQuery {
+  font-weight: 700;
+  color: var(--t-input-fg);
+}
+.listRow,
+.listColHead {
+  display: grid;
+}
+.gridCols {
+  grid-template-columns: var(--inv-cols);
+}
+.listColHead {
+  border-top: 1px solid var(--t-rule);
+  border-bottom: 1px solid var(--t-rule);
+  font-weight: 700;
+}
+.listColHead > div {
+  padding: 2px 6px;
+}
+.listColHead > div + div {
+  border-left: 1px solid var(--t-rule);
+}
+.listBody {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+.listRow {
+  height: 20px;
+  line-height: 20px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.listRow > div {
+  padding: 0 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.listRow.bold {
+  font-weight: 700;
+}
+.listRow.item {
+  font-style: italic;
+}
+.listRow.active {
+  background: var(--t-sel-bg);
+  color: var(--t-sel-fg);
+}
+.right {
+  text-align: right;
+}
+.listEmpty {
+  padding: 10px 14px;
+  color: var(--t-muted);
+  font-style: italic;
+}
+.listFoot {
+  display: flex;
+  justify-content: space-between;
+  padding: 2px 8px;
+  border-top: 1px solid var(--t-rule);
+  color: var(--t-muted);
+  font-size: 12px;
+}
+
+@media (max-width: 760px) {
+  .secBox,
+  .secBox.narrow {
+    width: calc(100vw - 8px);
+  }
+  .cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .col + .col {
+    border-left: 0;
+    border-top: 1px solid var(--t-rule);
+  }
+  .rest :global(.t-label),
+  .col :global(.t-label) {
+    flex-basis: 45%;
+    width: 45%;
+  }
+  .hint {
+    padding-left: 0;
+  }
+  /* Opening Balance: caption row Quantity | Rate | per | Value, then the values; Godown/Batch below. */
+  .openingGrid,
+  .openingGrid.withGodown,
+  .openingGrid.withBatch,
+  .openingGrid.withGodown.withBatch {
+    grid-template-columns: 1.3fr 1fr 0.6fr 1.3fr;
+    row-gap: 2px;
+  }
+  .openingGrid > .capBlank,
+  .openingGrid > .colon,
+  .openingGrid > .capExtra {
+    display: none;
+  }
+  .openingGrid > .openingLabel {
+    grid-row: 1;
+    grid-column: 1 / -1;
+    text-align: left;
+    font-weight: 700;
+  }
+  .openingExtra {
+    grid-column: span 2;
+  }
+}
+.openingExtra {
+  min-width: 0;
+}
+@media (max-width: 760px) {
+  .listHideMobile {
+    display: none;
+  }
+  .gridCols {
+    grid-template-columns: var(--inv-cols-m);
+  }
+}

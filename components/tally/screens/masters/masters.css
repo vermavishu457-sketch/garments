@@ -1,0 +1,367 @@
+/* =============================================================================
+   Accounting masters (Group / Ledger / Voucher Type / Currency / Cost Category /
+   Cost Centre / Budget / Scenario): creation, alteration, display, secondary
+   (Alt+C) dialogs and the Chart of Accounts lists. Everything is under .t-m*.
+   ============================================================================= */
+
+.t-mform {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  background: var(--t-panel-bg);
+}
+.t-mform > .t-form {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 0;
+  min-height: 0;
+}
+.t-mform .t-label {
+  flex-basis: 15em;
+  width: 15em;
+}
+.t-mform .t-row .t-input {
+  max-width: 22em;
+}
+.t-mform .t-row .t-amount,
+.t-mform .t-row .t-number,
+.t-mform .t-row .t-date,
+.t-mform .t-row .t-yesno {
+  width: 10em;
+}
+
+/* Name / (alias) band */
+.t-mform-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  border-bottom: 1px solid var(--t-rule);
+}
+/* TallyPrime keeps a tall name band: ~7 rows from Name to the rule (§3.6–3.7). */
+.t-mform-names {
+  padding: 8px 14px 14px;
+  min-height: calc(var(--t-row) * 7);
+}
+/* Group: "Under" sits about three rows below (alias). */
+.t-mform-names > .t-mform-gap {
+  height: calc(var(--t-row) * 2.4);
+}
+.t-mform-names .t-label {
+  flex-basis: 6em;
+  width: 6em;
+}
+.t-mform-names .t-row .t-input {
+  max-width: 28em;
+}
+.t-mform-alias .t-label {
+  font-style: italic;
+}
+.t-mform-totalbox {
+  min-width: 13em;
+  padding: 4px 10px 6px;
+  border-left: 1px solid var(--t-rule);
+  text-align: right;
+}
+.t-mform-totalbox-title {
+  font-weight: 700;
+  border-bottom: 1px solid var(--t-rule);
+  margin-bottom: 8px;
+  white-space: nowrap;
+}
+.t-mform-totalbox-amt {
+  font-weight: 700;
+}
+.t-mform-totalbox-diff {
+  font-style: italic;
+}
+.t-mform-totalbox-diff + .t-mform-totalbox-diff {
+  border-top: 1px solid var(--t-rule);
+}
+
+/* body: one or two columns */
+.t-mform-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  flex: 1;
+  min-height: 0;
+}
+.t-mform-body.is-split {
+  grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+}
+.t-mform-col {
+  padding: 8px 14px 12px;
+  min-width: 0;
+}
+.t-mform-col + .t-mform-col {
+  border-left: 1px solid var(--t-rule);
+}
+.t-mform-col-title {
+  margin: 0 0 6px;
+  font-weight: 700;
+  text-align: center;
+}
+.t-mform-gap {
+  height: 12px;
+}
+.t-mform-rule {
+  height: 0;
+  margin: 8px -14px;
+  border-top: 1px solid var(--t-rule);
+}
+.t-mform-hint {
+  display: block;
+  padding-left: 3px;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--t-muted);
+  line-height: 16px;
+}
+.t-mform-note {
+  font-style: italic;
+  color: var(--t-muted);
+  padding-left: 12px;
+}
+.t-mform-info {
+  font-weight: 700;
+  padding: 0 3px;
+}
+.t-mform .t-form-section {
+  margin-top: 12px;
+}
+.t-mform .t-form-section-title {
+  display: inline-block;
+  border-bottom: 1px solid var(--t-text);
+  text-decoration: none;
+  margin-bottom: 3px;
+}
+
+/* bottom strip (Opening Balance) */
+.t-mform-bottom {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 24px;
+  padding: 4px 14px 6px;
+  border-top: 1px solid var(--t-rule);
+}
+.t-mform-bottom .t-label {
+  flex-basis: auto;
+  width: auto;
+  font-weight: 700;
+  color: var(--t-text);
+}
+.t-mform-bottom .t-mform-on {
+  font-weight: 700;
+  padding-left: 18px;
+}
+.t-mform-curbal {
+  color: var(--t-muted);
+  font-style: italic;
+  white-space: nowrap;
+}
+.t-mform-curbal b {
+  font-style: normal;
+}
+
+/* simple grid (budget lines, scenario voucher types) */
+.t-mgrid {
+  margin-top: 8px;
+  border-top: 1px solid var(--t-rule);
+}
+.t-mgrid-head,
+.t-mgrid-row {
+  display: grid;
+  gap: 0 10px;
+  align-items: center;
+  min-height: var(--t-row);
+}
+.t-mgrid-head {
+  font-weight: 700;
+  border-bottom: 1px solid var(--t-rule);
+  padding: 2px 0;
+}
+.t-mgrid-row:focus-within {
+  background: #fff7dc;
+}
+.t-mgrid .t-input {
+  max-width: none !important;
+  width: 100% !important;
+}
+.t-mgrid-total {
+  font-weight: 700;
+  border-top: 1px solid var(--t-rule);
+  padding-top: 2px;
+}
+
+/* read-only display and locked (predefined) values print like normal values */
+.t-mform .t-input:disabled {
+  color: var(--t-text);
+  -webkit-text-fill-color: var(--t-text);
+  opacity: 1;
+  cursor: default;
+}
+
+/* ------------------------------------------------- secondary (Alt+C) dialog */
+.t-mdlg-backdrop {
+  position: fixed;
+  z-index: 90;
+  top: calc(var(--t-top-h) + var(--t-title-h));
+  left: 0;
+  right: var(--t-btnbar-w);
+  bottom: 0;
+  background: var(--t-dim, #b6bcbfe6);
+}
+.t-mdlg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: min(62em, calc(100% - var(--t-side-w) - 4px));
+  max-height: calc(100% - 4px);
+  display: flex;
+  flex-direction: column;
+  background: var(--t-panel-bg);
+  border: 1px solid #696969;
+  box-shadow: 2px 4px 14px #00000040;
+}
+.t-mdlg-title {
+  position: relative;
+  flex: none;
+  padding: 2px 30px 2px 10px;
+  background: var(--t-title-bg);
+  color: var(--t-title-fg);
+  font-weight: 700;
+  border-bottom: 1px solid var(--t-title-border);
+}
+.t-mdlg-title .t-close-x {
+  color: var(--t-title-fg) !important;
+}
+.t-mdlg-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+.t-mdlg .t-mform {
+  min-height: 0;
+}
+/* the List of … panel must stay above the dimmed backdrop while a secondary form is open */
+.tally-root:has(.t-mdlg-backdrop) .t-side-slot {
+  z-index: 95;
+}
+
+/* ------------------------------------------------------- chart of accounts */
+.t-mchart {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--t-panel-bg);
+}
+.t-mchart-head,
+.t-mchart-row {
+  display: grid;
+  align-items: center;
+}
+.t-mchart-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 8px;
+}
+.t-mchart-caption-title {
+  font-weight: 700;
+}
+.t-mchart-caption-right {
+  text-align: right;
+}
+.t-mchart-find {
+  color: var(--t-input-fg);
+  font-weight: 700;
+}
+.t-mchart-head {
+  border-top: 1px solid var(--t-rule);
+  border-bottom: 1px solid var(--t-rule);
+  font-weight: 700;
+}
+.t-mchart-head > div,
+.t-mchart-row > div {
+  padding: 0 6px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.t-mchart-head > div + div {
+  border-left: 1px solid var(--t-rule);
+}
+.t-mchart-scroll {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+.t-mchart-row {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: var(--t-row);
+  line-height: var(--t-row);
+  cursor: pointer;
+}
+.t-mchart-probe {
+  position: absolute;
+  visibility: hidden;
+  pointer-events: none;
+  height: var(--t-row);
+  width: 1px;
+}
+.t-mchart-row.is-header {
+  cursor: default;
+}
+.t-mchart-row.is-bold {
+  font-weight: 700;
+}
+.t-mchart-row.is-italic {
+  font-style: italic;
+}
+.t-mchart-row.is-muted {
+  color: var(--t-muted);
+}
+.t-mchart-row.is-active {
+  background: var(--t-sel-bg);
+  color: var(--t-sel-fg);
+}
+.t-mchart-empty {
+  padding: 14px;
+  color: var(--t-muted);
+  font-style: italic;
+}
+.t-mchart-foot {
+  display: flex;
+  justify-content: space-between;
+  padding: 2px 8px;
+  border-top: 1px solid var(--t-rule);
+  color: var(--t-muted);
+  font-size: 12px;
+}
+
+@media (max-width: 760px) {
+  .t-mform-body.is-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .t-mform-col + .t-mform-col {
+    border-left: 0;
+    border-top: 1px solid var(--t-rule);
+  }
+  .t-mform .t-label {
+    flex-basis: 45%;
+    width: 45%;
+  }
+  .t-mform-top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .t-mform-totalbox {
+    border-left: 0;
+    border-top: 1px solid var(--t-rule);
+  }
+  .t-mdlg {
+    width: calc(100vw - 8px);
+  }
+}

@@ -1,0 +1,401 @@
+/* =============================================================================
+   Financial reports (Balance Sheet, Profit & Loss, Trial Balance, Group Summary,
+   Ledger Vouchers, Ratio Analysis, Cash / Funds Flow, Dashboard).
+   Plain CSS scoped under .tally-root with t-fin-* classes.
+   ============================================================================= */
+
+.tally-root .t-fin {
+  /* same frame metrics as the shared report frame (styles/reports.css) */
+  --t-cell-pad: max(4px, calc(var(--t-u) * 6));
+  --t-fin-lead: calc(var(--t-u) * 26); /* "P a r t i c u l a r s" / "T o t a l" inset */
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  background: var(--t-panel-bg);
+}
+.tally-root .t-fin-spaced {
+  font-weight: 700;
+  letter-spacing: 0.35em;
+}
+
+/* ---------------------------------------------------------------- header */
+.tally-root .t-fin-head {
+  display: grid;
+  flex: none;
+  border-top: 2px solid var(--t-rule);
+  border-bottom: 1px solid var(--t-rule);
+}
+.tally-root .t-fin-head > div {
+  padding: calc(var(--t-u) * 2) var(--t-cell-pad);
+  min-width: 0;
+  line-height: calc(var(--t-row) * 0.92);
+}
+.tally-root .t-fin-caption {
+  align-self: center;
+  padding-left: var(--t-fin-lead) !important;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.tally-root .t-fin-hblock {
+  text-align: center;
+  border-left: 1px solid var(--t-rule);
+}
+.tally-root .t-fin-hcompany {
+  font-weight: 700;
+}
+.tally-root .t-fin-hgroup {
+  text-align: center;
+  font-weight: 700;
+  border-left: 1px solid var(--t-rule);
+  border-top: 1px solid var(--t-rule);
+}
+.tally-root .t-fin-hcol {
+  text-align: center !important;
+  border-left: 1px solid var(--t-rule);
+  border-top: 1px solid var(--t-rule);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tally-root .t-fin-context {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: calc(var(--t-u) * 6) var(--t-cell-pad) calc(var(--t-u) * 10);
+  flex: none;
+  line-height: var(--t-row);
+}
+/* Ledger / Group Vouchers column captions: one row, a 1px rule, then a blank row */
+.tally-root .t-fin-colhead > div {
+  padding: calc(var(--t-u) * 3) var(--t-cell-pad);
+}
+.tally-root .t-fin-colhead + .t-fin-body {
+  border-top: var(--t-row) solid transparent;
+}
+
+/* ------------------------------------------------------------------ body */
+.tally-root .t-fin-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  position: relative;
+}
+.tally-root .t-fin-gap {
+  height: var(--t-row);
+}
+.tally-root .t-fin-row {
+  display: grid;
+  height: var(--t-row);
+  line-height: var(--t-row);
+}
+.tally-root .t-fin-row > div {
+  padding: 0 var(--t-cell-pad);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.tally-root .t-fin-row.is-link,
+.tally-root .t-fin-halfrow.is-link {
+  cursor: pointer;
+}
+.tally-root .t-fin-row.is-active,
+.tally-root .t-fin-halfrow.is-active {
+  background: var(--t-sel-bg);
+  color: var(--t-sel-fg);
+}
+.tally-root .t-fin-b {
+  font-weight: 700;
+}
+.tally-root .t-fin-i {
+  font-style: italic;
+}
+.tally-root .t-fin-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.tally-root .t-fin-muted {
+  color: var(--t-muted);
+}
+.tally-root .t-fin-underline > span {
+  border-bottom: 1px solid var(--t-text);
+  padding-bottom: 1px;
+}
+.tally-root .t-fin-rule-top > div.t-fin-num {
+  border-top: 1px solid var(--t-rule);
+}
+/* Trial Balance / Group Summary detailed: rule under a group's amounts, air above the group */
+.tally-root .t-fin-row > .t-fin-grule {
+  box-shadow: inset 0 -1px 0 var(--t-rule);
+}
+.tally-root .t-fin-gap + .t-fin-ghead,
+.tally-root .t-fin-empty + .t-fin-ghead {
+  margin-top: 0;
+}
+.tally-root .t-fin-ghead {
+  margin-top: calc(var(--t-u) * 6);
+}
+.tally-root .t-fin-empty {
+  padding: var(--t-row) var(--t-fin-lead);
+  color: var(--t-muted);
+  font-style: italic;
+}
+
+/* ---------------------------------------------------------------- footer */
+.tally-root .t-fin-foot {
+  display: grid;
+  flex: none;
+  border-top: 1px solid var(--t-rule);
+  border-bottom: 3px double var(--t-rule);
+  font-weight: 700;
+  line-height: var(--t-row);
+}
+.tally-root .t-fin-foot > div {
+  padding: 0 var(--t-cell-pad);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.tally-root .t-fin-foot-label {
+  padding-left: var(--t-fin-lead) !important;
+}
+.tally-root .t-fin-totals {
+  flex: none;
+  border-top: 1px solid var(--t-rule);
+}
+.tally-root .t-fin-totals .t-fin-row > div:first-child {
+  text-align: right;
+}
+
+/* ---------------------------------------------- horizontal (T-form) layout */
+.tally-root .t-fin-thead,
+.tally-root .t-fin-pair,
+.tally-root .t-fin-tfoot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.tally-root .t-fin-thead {
+  flex: none;
+  border-top: 2px solid var(--t-rule);
+  border-bottom: 1px solid var(--t-rule);
+}
+.tally-root .t-fin-thead > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: calc(var(--t-u) * 3) var(--t-cell-pad) calc(var(--t-u) * 3) var(--t-fin-lead);
+  min-width: 0;
+  line-height: calc(var(--t-row) * 0.92);
+}
+.tally-root .t-fin-thead > div + div,
+.tally-root .t-fin-pair > div + div,
+.tally-root .t-fin-tfoot > div + div {
+  border-left: 1px solid var(--t-rule);
+}
+.tally-root .t-fin-thead-right {
+  text-align: center;
+}
+.tally-root .t-fin-tbody {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  /* the 1px splitter between the halves runs down to the Total line, like TallyPrime */
+  background: linear-gradient(
+    to right,
+    transparent 50%,
+    var(--t-rule) 50%,
+    var(--t-rule) calc(50% + 1px),
+    transparent calc(50% + 1px)
+  );
+}
+.tally-root .t-fin-tbody .t-fin-gap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.tally-root .t-fin-tbody .t-fin-gap > div + div {
+  border-left: 1px solid var(--t-rule);
+}
+.tally-root .t-fin-halfrow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max(130px, calc(var(--t-u) * 183)) max(140px, calc(var(--t-u) * 197));
+  height: var(--t-row);
+  line-height: var(--t-row);
+  min-width: 0;
+}
+.tally-root .t-fin-halfrow > div {
+  padding: 0 var(--t-cell-pad);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.tally-root .t-fin-tfoot {
+  flex: none;
+  border-top: 1px solid var(--t-rule);
+  border-bottom: 3px double var(--t-rule);
+  font-weight: 700;
+}
+.tally-root .t-fin-tfoot > div {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 var(--t-cell-pad) 0 var(--t-fin-lead);
+  line-height: var(--t-row);
+}
+.tally-root .t-fin-vhead {
+  font-family: 'Times New Roman', Times, serif;
+  font-weight: 700;
+  font-size: calc(var(--t-fs) * 1.1);
+  text-decoration: underline;
+  padding: calc(var(--t-u) * 8) var(--t-cell-pad) calc(var(--t-u) * 3);
+}
+
+/* ------------------------------------------------------------- dashboard */
+.tally-root .t-dash {
+  height: 100%;
+  overflow: auto;
+  background: #d9d9d9;
+  padding: max(8px, calc(var(--t-u) * 14));
+}
+.tally-root .t-dash-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(280px, calc(var(--t-u) * 520))), 1fr));
+  gap: max(8px, calc(var(--t-u) * 16));
+}
+.tally-root .t-dash-tile {
+  background: #fff;
+  border: 1px solid #9a9a9a;
+  padding: 8px 10px 10px;
+  min-height: max(200px, calc(var(--t-u) * 300));
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  outline: none;
+}
+.tally-root .t-dash-tile.is-active {
+  border: 2px solid #f5a623;
+  padding: 7px 9px 9px;
+}
+.tally-root .t-dash-title {
+  font-size: 1.3em;
+  line-height: 1.3;
+}
+.tally-root .t-dash-period {
+  color: #000;
+  font-size: calc(var(--t-fs) * 0.85);
+  margin-bottom: calc(var(--t-row) * 0.8);
+}
+.tally-root .t-dash-table {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  font-size: calc(var(--t-fs) * 0.9);
+  line-height: calc(var(--t-row) * 0.9);
+}
+.tally-root .t-dash-table div:not(.t-dash-num) {
+  padding-right: 12px;
+}
+/* "Particulars … Amount", one rule under the whole caption line, then a blank half row */
+.tally-root .t-dash-table > .t-dash-th {
+  border-bottom: 1px solid var(--t-rule);
+  margin-bottom: calc(var(--t-row) * 0.6);
+}
+.tally-root .t-dash-table > .t-dash-th + .t-dash-th {
+  text-align: right;
+}
+.tally-root .t-dash-table > .t-dash-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.tally-root .t-dash-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: max(130px, calc(var(--t-u) * 230));
+  padding: 0 2px;
+  border-bottom: 1px solid #9a9a9a;
+}
+.tally-root .t-dash-bar {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100%;
+  min-width: 0;
+}
+.tally-root .t-dash-bar > span {
+  display: block;
+  background: #5b9bd5;
+  min-height: 1px;
+}
+.tally-root .t-dash-bar.is-neg > span {
+  background: #d9534f;
+}
+/* line chart (Sales / Purchase Trend) */
+.tally-root .t-dash-chart.is-line {
+  display: block;
+  position: relative;
+  margin: calc(var(--t-u) * 8) 0 0;
+  border-left: 1px solid #9a9a9a;
+}
+.tally-root .t-dash-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.tally-root .t-dash-svg polyline {
+  fill: none;
+  stroke: #5b9bd5;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+.tally-root .t-dash-dot {
+  position: absolute;
+  width: max(5px, calc(var(--t-u) * 8));
+  height: max(5px, calc(var(--t-u) * 8));
+  margin: calc(max(5px, calc(var(--t-u) * 8)) / -2) 0 0 calc(max(5px, calc(var(--t-u) * 8)) / -2);
+  border-radius: 50%;
+  background: #5b9bd5;
+}
+.tally-root .t-dash-dot.is-neg {
+  background: #d9534f;
+}
+.tally-root .t-dash-tile.is-active .t-dash-dot:first-of-type {
+  background: #f5a623;
+  transform: scale(1.6);
+}
+.tally-root .t-dash-labels {
+  display: flex;
+  gap: 4px;
+  font-size: max(10.5px, calc(var(--t-fs) * 0.72));
+  color: var(--t-muted);
+  padding: 2px 2px 0;
+}
+.tally-root .t-dash-labels > span {
+  flex: 1;
+  text-align: center;
+  min-width: 0;
+  overflow: hidden;
+}
+.tally-root .t-dash-legend {
+  font-size: max(11px, calc(var(--t-fs) * 0.75));
+  color: #000;
+  margin-top: 4px;
+  text-align: center;
+}
+
+/* ------------------------------------------------------------ phone widths */
+@media (max-width: 760px) {
+  /* Horizontal Balance Sheet / P&L: two sides of three columns do not fit a phone, so the
+     report scrolls sideways instead of cutting names to one letter and overlapping amounts. */
+  .tally-root .t-fin:has(> .t-fin-thead) {
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+  .tally-root .t-fin > .t-fin-thead,
+  .tally-root .t-fin > .t-fin-tbody,
+  .tally-root .t-fin > .t-fin-tfoot {
+    min-width: 780px;
+  }
+}

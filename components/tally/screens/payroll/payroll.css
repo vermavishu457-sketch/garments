@@ -1,0 +1,333 @@
+/* =============================================================================
+   Payroll area (components/tally/screens/payroll): masters, Salary Details,
+   Attendance / Payroll vouchers and Payroll Reports. Everything is under .t-pr-*
+   (plus the shared .t-mform / .t-vch / .t-report building blocks).
+   ============================================================================= */
+
+/* ---------------------------------------------------------------- masters */
+.t-pr-form .t-mform-names {
+  min-height: calc(var(--t-row) * 5);
+}
+.t-pr-names .t-label {
+  flex-basis: 10em;
+  width: 10em;
+}
+.t-pr-note {
+  margin: 4px 0;
+  font-style: italic;
+  color: var(--t-muted, #696969);
+}
+.t-pr-hint {
+  margin: -2px 0 2px calc(16em + 14px);
+}
+.t-pr-static {
+  padding-left: 3px;
+}
+.t-pr-muted {
+  color: var(--t-muted, #696969);
+  font-style: italic;
+}
+.t-pr-compute .t-form-section-title {
+  margin-bottom: 4px;
+}
+.t-pr-formula-row {
+  grid-template-columns: minmax(0, 11em) minmax(0, 1fr);
+}
+.t-pr-slab-row {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.9fr) minmax(0, 0.8fr);
+}
+.t-pr-slab-row .is-num,
+.t-pr-formula-row .is-num {
+  text-align: right;
+}
+
+/* ------------------------------------------------------------ list screens */
+.t-pr-list {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--t-panel-bg, #fff);
+}
+.t-pr-list-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 8px;
+  padding: 4px var(--t-pad, 8px) calc(var(--t-row) * 0.5);
+  border-bottom: 2px solid var(--t-rule, #c9c9c9);
+}
+.t-pr-list-title {
+  font-weight: 700;
+}
+.t-pr-list-find .t-pickbox-input {
+  max-width: 22em;
+}
+.t-pr-list-company {
+  text-align: right;
+}
+.t-pr-list .t-report {
+  flex: 1;
+  min-height: 0;
+}
+
+/* ---------------------------------------------------------- salary details */
+.t-pr-salary {
+  overflow: auto;
+}
+.t-pr-salary-head {
+  padding: 6px 14px 4px;
+  border-bottom: 1px solid var(--t-rule, #c9c9c9);
+}
+.t-pr-salary-head > div {
+  min-height: var(--t-row);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.t-pr-lbl {
+  display: inline-block;
+  width: 9em;
+}
+.t-pr-dates {
+  flex-wrap: wrap;
+}
+.t-pr-date-chip {
+  border: 1px solid var(--t-rule, #c9c9c9);
+  background: #fff;
+  padding: 0 6px;
+  margin-right: 4px;
+  font: inherit;
+  cursor: pointer;
+}
+.t-pr-date-chip.is-active {
+  background: var(--t-sel, #fec530);
+  font-weight: 700;
+}
+.t-pr-salary-eff {
+  padding: 4px 14px;
+}
+.t-pr-grid {
+  padding: 0 14px 12px;
+}
+.t-pr-grid-head,
+.t-pr-grid-row {
+  display: grid;
+  gap: 0 10px;
+  align-items: center;
+  min-height: var(--t-row);
+}
+.t-pr-grid-head {
+  font-weight: 700;
+  border-top: 1px solid var(--t-rule, #c9c9c9);
+  border-bottom: 1px solid var(--t-rule, #c9c9c9);
+  margin-bottom: 4px;
+}
+.t-pr-grid-row:focus-within {
+  background: var(--t-row-active, #feedc1);
+}
+.t-pr-salary-row {
+  grid-template-columns:
+    minmax(0, 1.5fr) minmax(0, 0.8fr) minmax(0, 0.5fr) minmax(0, 1.4fr) minmax(0, 1fr)
+    minmax(0, 1.2fr);
+}
+.t-pr-grid .is-num {
+  text-align: right;
+}
+.t-pr-grid .t-input {
+  width: 100%;
+  max-width: none;
+}
+.t-pr-cell {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------------------------------------------------------------- vouchers */
+.t-vch--payroll {
+  --vch-bg: #f6fbf2;
+}
+.t-vch--attendance {
+  --vch-bg: #f8f6fd;
+}
+.t-pr-vch-body {
+  --vcols: minmax(0, 1fr) max(90px, calc(var(--t-u, 1px) * 200)) var(--vch-num) var(--vch-num);
+}
+.t-pr-vch-period {
+  align-self: center;
+  margin-left: auto;
+  font-style: italic;
+}
+.t-pr-vrow {
+  grid-template-columns: var(--vcols);
+}
+.t-pr-vemp {
+  font-weight: 700;
+}
+.t-pr-vline .t-pr-vref {
+  padding-left: var(--t-indent, 18px);
+}
+.t-pr-vnet {
+  font-style: italic;
+  font-weight: 700;
+  padding-right: 4px;
+}
+.t-pr-vtotals {
+  grid-column: -3 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+  padding-right: 4px;
+  font-size: 0.92em;
+}
+.t-pr-vtotals .t-vch-total {
+  font-weight: 700;
+  font-size: calc(1em / 0.92);
+  border-top: 1px solid var(--vch-rule, #c9c9c9);
+  min-width: var(--vch-num);
+}
+.t-pr-vnarr {
+  grid-column: 1 / -3;
+}
+.t-pr-autofill .t-label {
+  white-space: nowrap;
+}
+
+/* ----------------------------------------------------------------- reports */
+.t-pr-report .t-report {
+  flex: 1;
+  min-height: 0;
+}
+/* Wide payroll reports: head, rows and totals scroll sideways TOGETHER (no misaligned header). */
+.t-pr-report .t-report.t-pr-wide {
+  overflow: auto;
+}
+.t-pr-wide .t-report-body,
+.t-pr-wide .t-report-head,
+.t-pr-wide .t-report-foot {
+  min-width: max-content;
+}
+.t-pr-slip-screen {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  background: var(--t-panel-bg, #fff);
+  padding: 12px max(12px, 6%);
+}
+.t-pr-slip {
+  max-width: 760px;
+  margin: 0 auto;
+}
+.t-pr-slip-company {
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.15em;
+}
+.t-pr-slip-addr {
+  text-align: center;
+}
+.t-pr-slip-title {
+  text-align: center;
+  font-weight: 700;
+  margin: 8px 0 10px;
+  text-decoration: underline;
+}
+.t-pr-slip-info {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px 16px;
+  margin-bottom: 10px;
+}
+.t-pr-slip-info span {
+  display: inline-block;
+  width: 9em;
+}
+.t-pr-slip-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.t-pr-slip-table th {
+  text-align: left;
+  border-top: 1px solid #000;
+  border-bottom: 1px solid #000;
+  padding: 2px 4px;
+}
+.t-pr-slip-table td {
+  padding: 1px 4px;
+}
+.t-pr-slip-table .is-num {
+  text-align: right;
+  white-space: nowrap;
+}
+.t-pr-slip-table tfoot td {
+  border-top: 1px solid #000;
+  font-weight: 700;
+}
+.t-pr-slip-net {
+  margin-top: 10px;
+  font-size: 1.1em;
+}
+.t-pr-slip-words {
+  font-style: italic;
+}
+.t-pr-slip-employer {
+  margin-top: 6px;
+  color: var(--t-muted, #696969);
+}
+@media (max-width: 640px) {
+  .t-pr-slip-info {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .t-pr-salary-row {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .t-pr-salary-row > :nth-child(n + 4) {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------- payroll statutory (F11) */
+.t-pr-statdetails .t-form-col .t-label {
+  flex-basis: 15em;
+  width: 15em;
+}
+.t-pr-ptslabs {
+  margin-top: 4px;
+}
+.t-pr-ptslab-title {
+  font-style: italic;
+  line-height: var(--t-row);
+}
+.t-pr-ptslab-row {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.8fr) minmax(0, 0.8fr);
+}
+.t-pr-ptslab-row .is-num {
+  text-align: right;
+}
+/* report footer line (PF accounts summary) below the report table */
+.t-pr-rfoot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+  padding: 3px var(--t-pad, 8px);
+  border-top: 1px solid var(--t-rule, #c9c9c9);
+  line-height: var(--t-row);
+}
+.t-pr-rfoot b {
+  margin-left: 4px;
+}
+/* rows with missing statutory numbers (UAN / IP / PAN) or a PT mismatch */
+.t-pr-warn > :first-child {
+  font-style: italic;
+}
+@media (max-width: 640px) {
+  .t-pr-statdetails .t-form-col .t-label {
+    flex-basis: 11em;
+    width: 11em;
+  }
+  .t-pr-ptslab-row {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 0.8fr) minmax(0, 0.8fr);
+  }
+}
